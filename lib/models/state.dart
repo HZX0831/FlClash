@@ -7,6 +7,7 @@ import 'common.dart';
 import 'config.dart';
 import 'core.dart';
 import 'profile.dart';
+import 'profile_enhancement.dart';
 
 part 'generated/state.freezed.dart';
 part 'generated/state.g.dart';
@@ -237,6 +238,8 @@ abstract class DatabaseSnapshot with _$DatabaseSnapshot {
     @Default([]) List<ClashProvider> clashProviders,
     @Default([]) List<CustomProxy> customProxies,
     @Default([]) List<ProxyDialer> proxyDialers,
+    @Default([]) List<ProfileEnhancement> profileEnhancements,
+    @Default([]) List<ProxyChain> proxyChains,
     @Default([]) List<MitmModule> mitmModules,
     List<IconSet>? iconSets,
   }) = _DatabaseSnapshot;
@@ -258,6 +261,8 @@ abstract class SetupState with _$SetupState {
     @Default({}) Map<String, int> profileProviders,
     @Default([]) List<CustomProxy> appProxies,
     @Default({}) Map<int, String> proxyDialers,
+    ProfileEnhancement? enhancement,
+    @Default([]) List<ProxyChain> proxyChains,
     @Default({}) Map<String, String> exitTargets,
     @Default([]) List<MitmModuleSource> mitmModules,
   }) = _SetupState;

@@ -287,6 +287,125 @@ class ProxiesAction extends _$ProxiesAction {
     ref.read(routeTrackerProvider.notifier).markPicked();
   }
 
+  Future<void> toggleProxyChain(
+    ProxyChain chain, {
+    required bool enabled,
+  }) async {
+    final notifier = ref.read(proxyChainsProvider(chain.profileId).notifier);
+    final isCurrent = ref.read(currentProfileIdProvider) == chain.profileId;
+    final profilesAction = ref.read(profilesActionProvider.notifier);
+    if (enabled) {
+      final currentPick = isCurrent
+          ? _currentSelectedName(chain.targetGroup)
+          : '';
+      final previous = currentPick.isNotEmpty && !isProxyChainName(currentPick)
+          ? currentPick
+          : chain.previousSelection;
+      final next = chain.copyWith(enabled: true, previousSelection: previous);
+      await notifier.put(next);
+      if (isCurrent) {
+        profilesAction.updateCurrentSelectedMap(
+          chain.targetGroup,
+          next.generatedName,
+        );
+        await ref.read(setupActionProvider.notifier).applyProfile();
+      }
+      return;
+    }
+    final next = chain.copyWith(enabled: false);
+    await notifier.put(next);
+    if (isCurrent) {
+      final restore = chain.previousSelection ?? '';
+      profilesAction.updateCurrentSelectedMap(chain.targetGroup, restore);
+      await ref.read(setupActionProvider.notifier).applyProfile();
+    }
+  }
+
+  Future<void> saveAndApplyProxyChain(ProxyChain chain) async {
+    final notifier = ref.read(proxyChainsProvider(chain.profileId).notifier);
+    final isCurrent = ref.read(currentProfileIdProvider) == chain.profileId;
+    var next = chain;
+    if (chain.enabled &&
+        isCurrent &&
+        (chain.previousSelection == null || chain.previousSelection!.isEmpty)) {
+      final currentPick = _currentSelectedName(chain.targetGroup);
+      if (currentPick.isNotEmpty && !isProxyChainName(currentPick)) {
+        next = chain.copyWith(previousSelection: currentPick);
+      }
+    }
+    await notifier.put(next);
+    if (isCurrent) {
+      if (next.enabled) {
+        ref
+            .read(profilesActionProvider.notifier)
+            .updateCurrentSelectedMap(next.targetGroup, next.generatedName);
+      }
+      await ref.read(setupActionProvider.notifier).applyProfile();
+    }
+  }
+
+  Future<void> deleteProxyChain(ProxyChain chain) async {
+    final notifier = ref.read(proxyChainsProvider(chain.profileId).notifier);
+    final isCurrent = ref.read(currentProfileIdProvider) == chain.profileId;
+    await notifier.del(chain.id);
+    if (chain.enabled && isCurrent) {
+      final restore = chain.previousSelection ?? '';
+      ref
+          .read(profilesActionProvider.notifier)
+          .updateCurrentSelectedMap(chain.targetGroup, restore);
+      await ref.read(setupActionProvider.notifier).applyProfile();
+    }
+  }
+
+  Future<void> disconnectAllChains(int profileId) async {
+    final chains = ref.read(proxyChainsProvider(profileId)).value ?? const [];
+    final enabled = [
+      for (final chain in chains)
+        if (chain.enabled) chain,
+    ];
+    if (enabled.isEmpty) {
+      return;
+    }
+    final notifier = ref.read(proxyChainsProvider(profileId).notifier);
+    final isCurrent = ref.read(currentProfileIdProvider) == profileId;
+    final profilesAction = ref.read(profilesActionProvider.notifier);
+    for (final chain in enabled) {
+      await notifier.put(chain.copyWith(enabled: false));
+      if (isCurrent) {
+        profilesAction.updateCurrentSelectedMap(
+          chain.targetGroup,
+          chain.previousSelection ?? '',
+        );
+      }
+    }
+    if (isCurrent) {
+      await ref.read(setupActionProvider.notifier).applyProfile();
+    }
+  }
+
+  Future<void> clearUnusedChains(int profileId) async {
+    final chains = ref.read(proxyChainsProvider(profileId)).value ?? const [];
+    final unusedIds = [
+      for (final chain in chains)
+        if (!chain.enabled) chain.id,
+    ];
+    if (unusedIds.isEmpty) {
+      return;
+    }
+    await ref.read(proxyChainsProvider(profileId).notifier).delAll(unusedIds);
+  }
+
+  Future<void> closeChainConnections(String outboundName) async {
+    final book = ref.read(connectionBookProvider);
+    final ids = book.idsUsingOutbound(outboundName);
+    if (ids.isNotEmpty) {
+      await _core.api.closeConnections(ids: ids);
+    } else {
+      await _core.api.closeConnections();
+    }
+    ref.read(routeTrackerProvider.notifier).markPicked();
+  }
+
   Future<void> updateProvider(
     ExternalProvider provider, {
     bool showLoading = false,

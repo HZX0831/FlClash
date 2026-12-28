@@ -14,6 +14,7 @@ import 'package:fl_clash/views/config/ntp.dart';
 import 'package:fl_clash/views/config/sniffer.dart';
 import 'package:fl_clash/views/config/tun.dart';
 import 'package:fl_clash/views/profiles/edit.dart';
+import 'package:fl_clash/views/profiles/extend/chains.dart';
 import 'package:fl_clash/views/profiles/preview.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
@@ -235,6 +236,15 @@ class _CustomProfileViewState extends ConsumerState<CustomProfileView> {
     }
   }
 
+  void _handleProxyChains() {
+    unawaited(
+      pushNestedPage<void>(
+        context,
+        ProfileChainsView(profileId: widget.profileId),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final appLocalizations = context.appLocalizations;
@@ -271,6 +281,11 @@ class _CustomProfileViewState extends ConsumerState<CustomProfileView> {
               glyph: AppGlyphs.textShort,
               label: appLocalizations.rename,
               onPressed: _handleRename,
+            ),
+            PopupMenuItem(
+              glyph: AppGlyphs.link,
+              label: appLocalizations.proxyChains,
+              onPressed: _handleProxyChains,
             ),
             PopupMenuItem(
               glyph: AppGlyphs.eye,

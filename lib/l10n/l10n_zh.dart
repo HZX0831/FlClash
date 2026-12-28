@@ -5125,4 +5125,139 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => '未生成';
+
+  @override
+  String get globalPrepend => '全局前置';
+
+  @override
+  String get globalPrependDesc => '自动前置注入到所有订阅配置';
+
+  @override
+  String get globalPrependPool => '全局前置节点池';
+
+  @override
+  String get extraProxies => '额外代理节点';
+
+  @override
+  String get prependProxies => '前置节点';
+
+  @override
+  String get appendProxies => '追加节点';
+
+  @override
+  String get subscriptionProxies => '原订阅节点';
+
+  @override
+  String get subscriptionGroups => '原订阅代理组';
+
+  @override
+  String get prependGroups => '前置代理组';
+
+  @override
+  String get appendGroups => '追加代理组';
+
+  @override
+  String get autoAttachFirstSelect => '自动加入首个手动选择组';
+
+  @override
+  String get attachToGroups => '挂载到代理组';
+
+  @override
+  String get quickResidentialForm => '家宽 / 落地快捷表单 (SOCKS5 / HTTP)';
+
+  @override
+  String get importShareLinks => '导入分享链接 / Base64';
+
+  @override
+  String get importYamlProxies => '导入 YAML 节点块';
+
+  @override
+  String get pickFromLocalProxies => '从本地节点库选择';
+
+  @override
+  String get addToPrepend => '前置添加';
+
+  @override
+  String get addToAppend => '追加添加';
+
+  @override
+  String get restoreItem => '恢复';
+
+  @override
+  String get deletedMark => '已删除';
+
+  @override
+  String get editedMark => '已修改';
+
+  @override
+  String get replaceGroupMembers => '完全替换成员（关闭则保留订阅新增节点）';
+
+  @override
+  String get chainEntry => '入口';
+
+  @override
+  String get chainRelay => '中转';
+
+  @override
+  String get chainExit => '出口落地';
+
+  @override
+  String get chainTargetGroup => '挂载策略组';
+
+  @override
+  String get chainAddHop => '添加跳点';
+
+  @override
+  String get chainPinAsSelect => '激活时临时锁定为手动选择组';
+
+  @override
+  String get chainNeedTwoHops => '请至少添加 2 个跳点（入口与出口落地）';
+
+  @override
+  String chainCycleWarning(String path) {
+    return '检测到循环依赖：$path';
+  }
+
+  @override
+  String chainHopMissingWarning(String name) {
+    return '跳点缺失：$name';
+  }
+
+  @override
+  String get chainCloseConnections => '断开链路旧连接';
+
+  @override
+  String get chainConnectionsClosed => '已断开链路旧连接';
+
+  @override
+  String get chainDisconnectAll => '全部断开';
+
+  @override
+  String get chainClearUnused => '清理未启用';
+
+  @override
+  String get chainActiveSection => '已启用';
+
+  @override
+  String get chainSavedSection => '已保存';
+
+  @override
+  String get chainEmptyTip => '暂无链式代理';
+
+  @override
+  String get chainEntryTip => '入口可选策略组或节点，后续跳点须为具体节点';
+
+  @override
+  String get customNodesFirst => '自建 / 额外节点';
+
+  @override
+  String get pinCustomToTop => '自建节点置顶';
+
+  @override
+  String regexMatchesCount(int count) {
+    return '匹配 $count 个节点';
+  }
+
+  @override
+  String get scriptRunsAfterOverrides => '在额外节点、代理组与链式代理合并之后执行';
 }

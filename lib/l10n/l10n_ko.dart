@@ -5260,4 +5260,139 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => '생성되지 않음';
+
+  @override
+  String get globalPrepend => '전역 앞부분 추가';
+
+  @override
+  String get globalPrependDesc => '모든 구독 프로필 앞부분에 자동 추가';
+
+  @override
+  String get globalPrependPool => '전역 앞부분 노드 풀';
+
+  @override
+  String get extraProxies => '추가 프록시';
+
+  @override
+  String get prependProxies => '앞부분 추가 노드';
+
+  @override
+  String get appendProxies => '뒷부분 추가 노드';
+
+  @override
+  String get subscriptionProxies => '구독 노드';
+
+  @override
+  String get subscriptionGroups => '구독 그룹';
+
+  @override
+  String get prependGroups => '앞부분 추가 그룹';
+
+  @override
+  String get appendGroups => '뒷부분 추가 그룹';
+
+  @override
+  String get autoAttachFirstSelect => '첫 번째 선택 그룹에 자동 추가';
+
+  @override
+  String get attachToGroups => '프록시 그룹에 연결';
+
+  @override
+  String get quickResidentialForm => 'SOCKS5 / HTTP 빠른 입력';
+
+  @override
+  String get importShareLinks => '공유 링크 / Base64 가져오기';
+
+  @override
+  String get importYamlProxies => 'YAML 프록시 가져오기';
+
+  @override
+  String get pickFromLocalProxies => '로컬 프록시에서 선택';
+
+  @override
+  String get addToPrepend => '앞에 추가';
+
+  @override
+  String get addToAppend => '뒤에 추가';
+
+  @override
+  String get restoreItem => '복원';
+
+  @override
+  String get deletedMark => '삭제됨';
+
+  @override
+  String get editedMark => '편집됨';
+
+  @override
+  String get replaceGroupMembers => '병합 대신 모든 멤버 교체';
+
+  @override
+  String get chainEntry => '진입';
+
+  @override
+  String get chainRelay => '중계';
+
+  @override
+  String get chainExit => '출구';
+
+  @override
+  String get chainTargetGroup => '대상 그룹';
+
+  @override
+  String get chainAddHop => '홉 추가';
+
+  @override
+  String get chainPinAsSelect => '활성 시 수동 선택 그룹으로 고정';
+
+  @override
+  String get chainNeedTwoHops => '최소 2개의 홉(진입 및 출구)을 추가하세요';
+
+  @override
+  String chainCycleWarning(String path) {
+    return '순환 종속성 감지: $path';
+  }
+
+  @override
+  String chainHopMissingWarning(String name) {
+    return '누락된 홉: $name';
+  }
+
+  @override
+  String get chainCloseConnections => '체인 연결 끊기';
+
+  @override
+  String get chainConnectionsClosed => '체인 연결을 끊었습니다';
+
+  @override
+  String get chainDisconnectAll => '모두 연결 해제';
+
+  @override
+  String get chainClearUnused => '미사용 항목 지우기';
+
+  @override
+  String get chainActiveSection => '활성';
+
+  @override
+  String get chainSavedSection => '저장됨';
+
+  @override
+  String get chainEmptyTip => '프록시 체인이 없습니다';
+
+  @override
+  String get chainEntryTip => '진입은 그룹 또는 노드 가능, 이후 홉은 노드여야 합니다';
+
+  @override
+  String get customNodesFirst => '사용자 노드';
+
+  @override
+  String get pinCustomToTop => '사용자 노드 상단 고정';
+
+  @override
+  String regexMatchesCount(int count) {
+    return '$count개 일치';
+  }
+
+  @override
+  String get scriptRunsAfterOverrides => '추가 노드, 그룹 및 체인 병합 후 실행됩니다';
 }

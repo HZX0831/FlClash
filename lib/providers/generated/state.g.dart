@@ -3386,6 +3386,253 @@ final class NeedUpdateGroupsProvider
 
 String _$needUpdateGroupsHash() => r'90b7cb35c96bda157cf436e32f251e58721ef757';
 
+@ProviderFor(currentProfileChains)
+final currentProfileChainsProvider = CurrentProfileChainsProvider._();
+
+final class CurrentProfileChainsProvider
+    extends
+        $FunctionalProvider<
+          List<ProxyChain>,
+          List<ProxyChain>,
+          List<ProxyChain>
+        >
+    with $Provider<List<ProxyChain>> {
+  CurrentProfileChainsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'currentProfileChainsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$currentProfileChainsHash();
+
+  @$internal
+  @override
+  $ProviderElement<List<ProxyChain>> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  List<ProxyChain> create(Ref ref) {
+    return currentProfileChains(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<ProxyChain> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<ProxyChain>>(value),
+    );
+  }
+}
+
+String _$currentProfileChainsHash() =>
+    r'c3f075e4754abde1e2bab3d6f4a0146f6c31d2ff';
+
+@ProviderFor(activeChainsCount)
+final activeChainsCountProvider = ActiveChainsCountProvider._();
+
+final class ActiveChainsCountProvider extends $FunctionalProvider<int, int, int>
+    with $Provider<int> {
+  ActiveChainsCountProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'activeChainsCountProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$activeChainsCountHash();
+
+  @$internal
+  @override
+  $ProviderElement<int> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  int create(Ref ref) {
+    return activeChainsCount(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(int value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<int>(value),
+    );
+  }
+}
+
+String _$activeChainsCountHash() => r'f1c7c9ffc5cfed769ea6b24998d655fe4bdde1d2';
+
+@ProviderFor(groupActiveChain)
+final groupActiveChainProvider = GroupActiveChainFamily._();
+
+final class GroupActiveChainProvider
+    extends $FunctionalProvider<ProxyChain?, ProxyChain?, ProxyChain?>
+    with $Provider<ProxyChain?> {
+  GroupActiveChainProvider._({
+    required GroupActiveChainFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'groupActiveChainProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$groupActiveChainHash();
+
+  @override
+  String toString() {
+    return r'groupActiveChainProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $ProviderElement<ProxyChain?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ProxyChain? create(Ref ref) {
+    final argument = this.argument as String;
+    return groupActiveChain(ref, argument);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ProxyChain? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ProxyChain?>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is GroupActiveChainProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$groupActiveChainHash() => r'514d559724a553899fe895a43272fdb162d72084';
+
+final class GroupActiveChainFamily extends $Family
+    with $FunctionalFamilyOverride<ProxyChain?, String> {
+  GroupActiveChainFamily._()
+    : super(
+        retry: null,
+        name: r'groupActiveChainProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  GroupActiveChainProvider call(String groupName) =>
+      GroupActiveChainProvider._(argument: groupName, from: this);
+
+  @override
+  String toString() => r'groupActiveChainProvider';
+}
+
+@ProviderFor(resolvedChainInfo)
+final resolvedChainInfoProvider = ResolvedChainInfoFamily._();
+
+final class ResolvedChainInfoProvider
+    extends
+        $FunctionalProvider<
+          ResolvedChainInfo?,
+          ResolvedChainInfo?,
+          ResolvedChainInfo?
+        >
+    with $Provider<ResolvedChainInfo?> {
+  ResolvedChainInfoProvider._({
+    required ResolvedChainInfoFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'resolvedChainInfoProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$resolvedChainInfoHash();
+
+  @override
+  String toString() {
+    return r'resolvedChainInfoProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $ProviderElement<ResolvedChainInfo?> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ResolvedChainInfo? create(Ref ref) {
+    final argument = this.argument as String;
+    return resolvedChainInfo(ref, argument);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ResolvedChainInfo? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ResolvedChainInfo?>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ResolvedChainInfoProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$resolvedChainInfoHash() => r'4d0d16f102b581431fb208abacc2a032f40b567f';
+
+final class ResolvedChainInfoFamily extends $Family
+    with $FunctionalFamilyOverride<ResolvedChainInfo?, String> {
+  ResolvedChainInfoFamily._()
+    : super(
+        retry: null,
+        name: r'resolvedChainInfoProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  ResolvedChainInfoProvider call(String proxyName) =>
+      ResolvedChainInfoProvider._(argument: proxyName, from: this);
+
+  @override
+  String toString() => r'resolvedChainInfoProvider';
+}
+
 @ProviderFor(profilesState)
 final profilesStateProvider = ProfilesStateProvider._();
 
@@ -3545,16 +3792,169 @@ final class ProfileFamily extends $Family
   String toString() => r'profileProvider';
 }
 
-/// What a subscription or file profile's own source and script make, read
-/// by the Core: the app's patch comes after and adds no outbound. Null for a
-/// custom profile, whose groups are the app's own.
+@ProviderFor(profileSourceSummary)
+final profileSourceSummaryProvider = ProfileSourceSummaryFamily._();
+
+final class ProfileSourceSummaryProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<ProfileSourceSummary>,
+          ProfileSourceSummary,
+          FutureOr<ProfileSourceSummary>
+        >
+    with
+        $FutureModifier<ProfileSourceSummary>,
+        $FutureProvider<ProfileSourceSummary> {
+  ProfileSourceSummaryProvider._({
+    required ProfileSourceSummaryFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: _noRetry,
+         name: r'profileSourceSummaryProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$profileSourceSummaryHash();
+
+  @override
+  String toString() {
+    return r'profileSourceSummaryProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<ProfileSourceSummary> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<ProfileSourceSummary> create(Ref ref) {
+    final argument = this.argument as int;
+    return profileSourceSummary(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ProfileSourceSummaryProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$profileSourceSummaryHash() =>
+    r'a438ec1981ae3722e7f135da4dc9bc533a390908';
+
+final class ProfileSourceSummaryFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<ProfileSourceSummary>, int> {
+  ProfileSourceSummaryFamily._()
+    : super(
+        retry: _noRetry,
+        name: r'profileSourceSummaryProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  ProfileSourceSummaryProvider call(int profileId) =>
+      ProfileSourceSummaryProvider._(argument: profileId, from: this);
+
+  @override
+  String toString() => r'profileSourceSummaryProvider';
+}
+
+@ProviderFor(profileEnhancedPreview)
+final profileEnhancedPreviewProvider = ProfileEnhancedPreviewFamily._();
+
+final class ProfileEnhancedPreviewProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<EnhanceResult>,
+          EnhanceResult,
+          FutureOr<EnhanceResult>
+        >
+    with $FutureModifier<EnhanceResult>, $FutureProvider<EnhanceResult> {
+  ProfileEnhancedPreviewProvider._({
+    required ProfileEnhancedPreviewFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: _noRetry,
+         name: r'profileEnhancedPreviewProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$profileEnhancedPreviewHash();
+
+  @override
+  String toString() {
+    return r'profileEnhancedPreviewProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<EnhanceResult> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<EnhanceResult> create(Ref ref) {
+    final argument = this.argument as int;
+    return profileEnhancedPreview(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ProfileEnhancedPreviewProvider &&
+        other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$profileEnhancedPreviewHash() =>
+    r'b32c57106fa10f8f18f8fd6d7ffb81485dacecda';
+
+final class ProfileEnhancedPreviewFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<EnhanceResult>, int> {
+  ProfileEnhancedPreviewFamily._()
+    : super(
+        retry: _noRetry,
+        name: r'profileEnhancedPreviewProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  ProfileEnhancedPreviewProvider call(int profileId) =>
+      ProfileEnhancedPreviewProvider._(argument: profileId, from: this);
+
+  @override
+  String toString() => r'profileEnhancedPreviewProvider';
+}
+
+/// Null for a custom profile, whose groups are the app's own; the patch adds no
+/// outbound, so the source recipe alone names them.
 
 @ProviderFor(sourcePreview)
 final sourcePreviewProvider = SourcePreviewFamily._();
 
-/// What a subscription or file profile's own source and script make, read
-/// by the Core: the app's patch comes after and adds no outbound. Null for a
-/// custom profile, whose groups are the app's own.
+/// Null for a custom profile, whose groups are the app's own; the patch adds no
+/// outbound, so the source recipe alone names them.
 
 final class SourcePreviewProvider
     extends
@@ -3564,9 +3964,8 @@ final class SourcePreviewProvider
           FutureOr<ProfilePreview?>
         >
     with $FutureModifier<ProfilePreview?>, $FutureProvider<ProfilePreview?> {
-  /// What a subscription or file profile's own source and script make, read
-  /// by the Core: the app's patch comes after and adds no outbound. Null for a
-  /// custom profile, whose groups are the app's own.
+  /// Null for a custom profile, whose groups are the app's own; the patch adds no
+  /// outbound, so the source recipe alone names them.
   SourcePreviewProvider._({
     required SourcePreviewFamily super.from,
     required int super.argument,
@@ -3611,11 +4010,10 @@ final class SourcePreviewProvider
   }
 }
 
-String _$sourcePreviewHash() => r'870071396b88e424e5015ec06b30a78daa77aa4f';
+String _$sourcePreviewHash() => r'de504ea2e3fdbdba74556ec190594011c12fcebc';
 
-/// What a subscription or file profile's own source and script make, read
-/// by the Core: the app's patch comes after and adds no outbound. Null for a
-/// custom profile, whose groups are the app's own.
+/// Null for a custom profile, whose groups are the app's own; the patch adds no
+/// outbound, so the source recipe alone names them.
 
 final class SourcePreviewFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<ProfilePreview?>, int> {
@@ -3628,9 +4026,8 @@ final class SourcePreviewFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// What a subscription or file profile's own source and script make, read
-  /// by the Core: the app's patch comes after and adds no outbound. Null for a
-  /// custom profile, whose groups are the app's own.
+  /// Null for a custom profile, whose groups are the app's own; the patch adds no
+  /// outbound, so the source recipe alone names them.
 
   SourcePreviewProvider call(int profileId) =>
       SourcePreviewProvider._(argument: profileId, from: this);
@@ -4009,7 +4406,7 @@ final class SetupStateProvider
   }
 }
 
-String _$setupStateHash() => r'4f887ff9c932c2e94cc612ba0c47d1187c8df6a2';
+String _$setupStateHash() => r'6197863f3d682e14d53b354099641834004be533';
 
 final class SetupStateFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<SetupState>, int?> {

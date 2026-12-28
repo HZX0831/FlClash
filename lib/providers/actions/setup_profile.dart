@@ -24,6 +24,12 @@ class SetupProfileBuilder {
 
   Ref get _ref => _readRef();
 
+  Future<void> _queueWrite(Future<void> Function() action) {
+    final write = _sourceWrite.then((_) => action());
+    _sourceWrite = write.then((_) {}, onError: (_) {});
+    return write;
+  }
+
   Future<BuiltProfile> build({
     required SetupState setupState,
     required ConfigInputs inputs,
@@ -54,13 +60,17 @@ class SetupProfileBuilder {
     final profileId = setupState.profileId;
     final type = setupState.profileType;
     final source = profileId != null && type != ProfileType.custom
-        ? await sourceRecipeOf(
+        ? await enhancedNormalSourceRecipeOf(
             profileId: profileId,
             type: type,
             trustInbounds: setupState.trustInbounds,
             scriptId:
                 setupState.script?.id ??
                 _ref.read(profileProvider(profileId))?.scriptId,
+            enhancement: setupState.enhancement,
+            appProxies: setupState.appProxies,
+            proxyChains: setupState.proxyChains,
+            serializeWrite: _queueWrite,
           )
         : Recipe(source: await _writeSource(setupState));
     return source.withPatch(
@@ -91,7 +101,7 @@ class SetupProfileBuilder {
       setupState.profileId?.toString() ?? emptySourceName,
     );
     final injected = await _resolveInjectedProviders(setupState);
-    final text = await encodeYamlTask({
+    final baseDoc = <String, dynamic>{
       'proxies': appProxiesPayload(
         setupState.appProxies,
         dialers: setupState.proxyDialers,
@@ -104,16 +114,24 @@ class SetupProfileBuilder {
       'rules': [for (final rule in setupState.rules) rule.rawValue],
       if (injected.proxies.isNotEmpty) 'proxy-providers': injected.proxies,
       if (injected.rules.isNotEmpty) 'rule-providers': injected.rules,
-    });
-    final write = _sourceWrite.then((_) async {
+    };
+    final hasActiveChains = setupState.proxyChains.any(
+      (chain) => chain.enabled && chain.hops.length >= 2,
+    );
+    final document = hasActiveChains
+        ? applyChainsToDocument(
+            baseDocument: baseDoc,
+            chains: setupState.proxyChains,
+          ).document
+        : baseDoc;
+    final text = await encodeYamlTask(document);
+    await _queueWrite(() async {
       final file = File(path);
       if (await file.exists() && await file.readAsString() == text) {
         return;
       }
       await file.writeAsStringAtomically(text);
     });
-    _sourceWrite = write.then((_) {}, onError: (_) {});
-    await write;
     return path;
   }
 

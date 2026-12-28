@@ -5418,4 +5418,142 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => 'Not generated';
+
+  @override
+  String get globalPrepend => 'Global prepend';
+
+  @override
+  String get globalPrependDesc =>
+      'Prepend to every subscription profile automatically';
+
+  @override
+  String get globalPrependPool => 'Global prepend pool';
+
+  @override
+  String get extraProxies => 'Extra proxies';
+
+  @override
+  String get prependProxies => 'Prepend proxies';
+
+  @override
+  String get appendProxies => 'Append proxies';
+
+  @override
+  String get subscriptionProxies => 'Subscription proxies';
+
+  @override
+  String get subscriptionGroups => 'Subscription groups';
+
+  @override
+  String get prependGroups => 'Prepend groups';
+
+  @override
+  String get appendGroups => 'Append groups';
+
+  @override
+  String get autoAttachFirstSelect => 'Auto-add to first selector group';
+
+  @override
+  String get attachToGroups => 'Attach to proxy groups';
+
+  @override
+  String get quickResidentialForm => 'Quick SOCKS5 / HTTP form';
+
+  @override
+  String get importShareLinks => 'Import share links / Base64';
+
+  @override
+  String get importYamlProxies => 'Import YAML proxies';
+
+  @override
+  String get pickFromLocalProxies => 'Pick from local proxies';
+
+  @override
+  String get addToPrepend => 'Prepend';
+
+  @override
+  String get addToAppend => 'Append';
+
+  @override
+  String get restoreItem => 'Restore';
+
+  @override
+  String get deletedMark => 'Deleted';
+
+  @override
+  String get editedMark => 'Edited';
+
+  @override
+  String get replaceGroupMembers => 'Replace all members instead of merging';
+
+  @override
+  String get chainEntry => 'Entry';
+
+  @override
+  String get chainRelay => 'Relay';
+
+  @override
+  String get chainExit => 'Exit';
+
+  @override
+  String get chainTargetGroup => 'Target group';
+
+  @override
+  String get chainAddHop => 'Add hop';
+
+  @override
+  String get chainPinAsSelect => 'Lock group as select while active';
+
+  @override
+  String get chainNeedTwoHops => 'Add at least 2 hops (entry and exit)';
+
+  @override
+  String chainCycleWarning(String path) {
+    return 'Cycle detected: $path';
+  }
+
+  @override
+  String chainHopMissingWarning(String name) {
+    return 'Missing hop: $name';
+  }
+
+  @override
+  String get chainCloseConnections => 'Close chain connections';
+
+  @override
+  String get chainConnectionsClosed => 'Closed chain connections';
+
+  @override
+  String get chainDisconnectAll => 'Disconnect all';
+
+  @override
+  String get chainClearUnused => 'Clear saved';
+
+  @override
+  String get chainActiveSection => 'Active';
+
+  @override
+  String get chainSavedSection => 'Saved';
+
+  @override
+  String get chainEmptyTip => 'No proxy chains yet';
+
+  @override
+  String get chainEntryTip =>
+      'Entry can be a proxy group or a node; later hops must be nodes';
+
+  @override
+  String get customNodesFirst => 'Custom nodes';
+
+  @override
+  String get pinCustomToTop => 'Pin custom nodes to top';
+
+  @override
+  String regexMatchesCount(int count) {
+    return '$count matched';
+  }
+
+  @override
+  String get scriptRunsAfterOverrides =>
+      'Runs after extra proxies, proxy groups and chains';
 }

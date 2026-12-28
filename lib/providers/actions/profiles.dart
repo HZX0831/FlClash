@@ -77,12 +77,24 @@ class ProfilesAction extends _$ProfilesAction {
 
   /// Where a profile's own group takes a name, the name stands for that group.
   Future<List<Profile>> proxyUsers(Set<String> names) async {
-    final (ruleTargets, dialerTargets) = await (
+    final (ruleTargets, dialerTargets, allChains) = await (
       database.rulesDao.targetsNaming(names),
       database.proxyDialersDao.targetsNaming(names),
+      database.profileProxyChainsDao.queryAll().get(),
     ).wait;
+    final chainProfileIds = {
+      for (final chain in allChains)
+        if (chain.hops.any(
+          (hop) => hop.kind == ChainHopKind.node && names.contains(hop.name),
+        ))
+          chain.profileId,
+    };
     final users = <Profile>[];
     for (final profile in ref.read(profilesProvider)) {
+      if (chainProfileIds.contains(profile.id)) {
+        users.add(profile);
+        continue;
+      }
       if (profile.type != ProfileType.custom) {
         continue;
       }

@@ -39,6 +39,11 @@ class ConnectionBook {
 
   int get count => _open.length;
 
+  List<int> idsUsingOutbound(String name) => [
+    for (final entry in _open.values)
+      if (entry.tracker.chains.contains(name)) entry.tracker.id,
+  ];
+
   void clear() => _open.clear();
 
   /// A snapshot replaces the set; only the connections new to the book are

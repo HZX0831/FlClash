@@ -5173,4 +5173,139 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => '未生成';
+
+  @override
+  String get globalPrepend => 'グローバル先頭追加';
+
+  @override
+  String get globalPrependDesc => 'すべてのサブスクリプションの先頭に自動追加';
+
+  @override
+  String get globalPrependPool => 'グローバル先頭ノード';
+
+  @override
+  String get extraProxies => '追加プロキシ';
+
+  @override
+  String get prependProxies => '先頭追加ノード';
+
+  @override
+  String get appendProxies => '末尾追加ノード';
+
+  @override
+  String get subscriptionProxies => 'サブスクリプションノード';
+
+  @override
+  String get subscriptionGroups => 'サブスクリプショングループ';
+
+  @override
+  String get prependGroups => '先頭追加グループ';
+
+  @override
+  String get appendGroups => '末尾追加グループ';
+
+  @override
+  String get autoAttachFirstSelect => '最初の選択グループへ自動追加';
+
+  @override
+  String get attachToGroups => 'プロキシグループへ追加';
+
+  @override
+  String get quickResidentialForm => 'SOCKS5 / HTTP かんたん入力';
+
+  @override
+  String get importShareLinks => '共有リンク / Base64 インポート';
+
+  @override
+  String get importYamlProxies => 'YAML プロキシをインポート';
+
+  @override
+  String get pickFromLocalProxies => 'ローカルノードから選択';
+
+  @override
+  String get addToPrepend => '先頭に追加';
+
+  @override
+  String get addToAppend => '末尾に追加';
+
+  @override
+  String get restoreItem => '復元';
+
+  @override
+  String get deletedMark => '削除済み';
+
+  @override
+  String get editedMark => '編集済み';
+
+  @override
+  String get replaceGroupMembers => 'マージせずメンバーをすべて置換';
+
+  @override
+  String get chainEntry => '入口';
+
+  @override
+  String get chainRelay => '中継';
+
+  @override
+  String get chainExit => '出口';
+
+  @override
+  String get chainTargetGroup => '対象グループ';
+
+  @override
+  String get chainAddHop => 'ホップを追加';
+
+  @override
+  String get chainPinAsSelect => '有効時は手動選択グループに固定';
+
+  @override
+  String get chainNeedTwoHops => '入口と出口の2ホップ以上を追加してください';
+
+  @override
+  String chainCycleWarning(String path) {
+    return '循環依存を検出: $path';
+  }
+
+  @override
+  String chainHopMissingWarning(String name) {
+    return 'ホップが見つかりません: $name';
+  }
+
+  @override
+  String get chainCloseConnections => 'チェーン接続を切断';
+
+  @override
+  String get chainConnectionsClosed => 'チェーン接続を切断しました';
+
+  @override
+  String get chainDisconnectAll => 'すべて切断';
+
+  @override
+  String get chainClearUnused => '未使用を削除';
+
+  @override
+  String get chainActiveSection => '有効';
+
+  @override
+  String get chainSavedSection => '保存済み';
+
+  @override
+  String get chainEmptyTip => 'プロキシチェーンはまだありません';
+
+  @override
+  String get chainEntryTip => '入口はグループまたはノード、以降はノードを指定します';
+
+  @override
+  String get customNodesFirst => 'カスタムノード';
+
+  @override
+  String get pinCustomToTop => 'カスタムノードを先頭に固定';
+
+  @override
+  String regexMatchesCount(int count) {
+    return '$count 件一致';
+  }
+
+  @override
+  String get scriptRunsAfterOverrides => '追加ノード・グループ・チェーンの適用後に実行されます';
 }

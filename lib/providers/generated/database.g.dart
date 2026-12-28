@@ -644,7 +644,7 @@ final class CustomProxiesProvider
   CustomProxies create() => CustomProxies();
 }
 
-String _$customProxiesHash() => r'0bdcc748c64b67914741a6db78536296cadd9f84';
+String _$customProxiesHash() => r'1d09b8fa0cb4f36018eeacd170391593d6f00324';
 
 abstract class _$CustomProxies extends $StreamNotifier<List<CustomProxy>> {
   Stream<List<CustomProxy>> build();

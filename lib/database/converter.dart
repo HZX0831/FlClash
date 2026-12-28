@@ -98,3 +98,24 @@ class IpQualityConverter extends TypeConverter<IpQuality, String> {
     return json.encode(value.toJson());
   }
 }
+
+class ChainHopListConverter extends TypeConverter<List<ChainHop>, String> {
+  const ChainHopListConverter();
+
+  @override
+  List<ChainHop> fromSql(String fromDb) {
+    return decodeOrRestoreDefault(
+      'chain hops',
+      () => [
+        for (final item in json.decode(fromDb) as List)
+          ChainHop.fromJson(Map<String, Object?>.from(item as Map)),
+      ],
+      () => const [],
+    );
+  }
+
+  @override
+  String toSql(List<ChainHop> value) {
+    return json.encode([for (final hop in value) hop.toJson()]);
+  }
+}

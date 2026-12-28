@@ -8,6 +8,7 @@ import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/views/profiles/custom/custom.dart';
+import 'package:fl_clash/views/profiles/extend/chains.dart';
 import 'package:fl_clash/views/profiles/extend/extend.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/services.dart';
@@ -466,6 +467,13 @@ class ProfileItem extends ConsumerWidget {
             _handlePushGenProfilePage(context, profile.id);
           },
         ),
+      PopupMenuItem(
+        glyph: AppGlyphs.link,
+        label: appLocalizations.proxyChains,
+        onPressed: () {
+          BaseNavigator.push(context, ProfileChainsView(profileId: profile.id));
+        },
+      ),
       if (isUrl)
         PopupMenuItem(
           glyph: AppGlyphs.sync,

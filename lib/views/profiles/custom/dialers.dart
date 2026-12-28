@@ -3,6 +3,8 @@ import 'package:fl_clash/features/form/form.dart';
 import 'package:fl_clash/models/custom_profile_issues.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
+import 'package:fl_clash/ui/icons/icons.dart';
+import 'package:fl_clash/views/profiles/extend/chains.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -93,6 +95,13 @@ class CustomProxyDialersView extends ConsumerWidget {
           ];
     return Scaffold(
       title: appLocalizations.dialerProxy,
+      iconActions: [
+        IconButtonData(
+          glyph: AppGlyphs.link,
+          tooltip: appLocalizations.proxyChains,
+          onPressed: () => showProfileChainsSheet(context, profileId),
+        ),
+      ],
       body: NullStatusSwitcher(
         isLoading: proxies == null,
         isEmpty: proxies?.isEmpty ?? true,

@@ -37,6 +37,7 @@ void selectGroupProxy(
 /// are the local proxies already.
 bool _isAddableToLocal(Proxy proxy, {required bool isCustomProfile}) {
   return (proxy.providerName != null || !isCustomProfile) &&
+      !isProxyChainName(proxy.name) &&
       !reservedCustomProxyNames.contains(proxy.name) &&
       GroupTypeExtension.getGroupType(proxy.type) == null;
 }
@@ -97,12 +98,28 @@ class ProxyCard extends ConsumerWidget {
     globalState.safeRun(() => proxiesAction.addToLocalProxies(proxy.name));
   }
 
+  Future<void> _handleCloseChainConnections(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    await ref
+        .read(proxiesActionProvider.notifier)
+        .closeChainConnections(proxy.name);
+    if (context.mounted) {
+      dialogs.showBanner(
+        context.appLocalizations.chainConnectionsClosed,
+        level: BannerLevel.success,
+      );
+    }
+  }
+
   List<PopupMenuItem> _menuItems(
     BuildContext context,
     WidgetRef ref, {
     required bool inUse,
     required bool pinned,
     required bool addable,
+    required bool isChain,
   }) {
     final appLocalizations = context.appLocalizations;
     return [
@@ -120,6 +137,12 @@ class ProxyCard extends ConsumerWidget {
           checked: pinned,
           onPressed: () => _handleSelect(ref),
         ),
+      if (isChain)
+        PopupMenuItem(
+          glyph: AppGlyphs.connections,
+          label: appLocalizations.chainCloseConnections,
+          onPressed: () => _handleCloseChainConnections(context, ref),
+        ),
       if (addable)
         PopupMenuItem(
           glyph: AppGlyphs.listAdd,
@@ -133,6 +156,7 @@ class ProxyCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final measure = globalState.measure;
     final isLoose = type == ProxyCardType.loose;
+    final isChain = isProxyChainName(proxy.name);
     final delayText = _DelayText(
       proxy: proxy,
       testUrl: testUrl,
@@ -165,9 +189,11 @@ class ProxyCard extends ConsumerWidget {
               children: [
                 Flexible(
                   flex: 1,
-                  child: TooltipText(
-                    text: Text(proxy.type, maxLines: 1, style: typeStyle),
-                  ),
+                  child: isChain
+                      ? _ProxyDesc(proxy: proxy, style: typeStyle)
+                      : TooltipText(
+                          text: Text(proxy.type, maxLines: 1, style: typeStyle),
+                        ),
                 ),
                 delayText,
               ],
@@ -197,6 +223,7 @@ class ProxyCard extends ConsumerWidget {
             inUse: inUse,
             pinned: pinned,
             addable: _isAddableToLocal(proxy, isCustomProfile: isCustomProfile),
+            isChain: isChain,
           ),
           child: Card(
             radius: AppCorner.lg,
@@ -239,6 +266,17 @@ class _ProxyDesc extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (isProxyChainName(proxy.name)) {
+      final resolved = ref.watch(resolvedChainInfoProvider(proxy.name));
+      if (resolved != null) {
+        return EmojiText(
+          resolved.displayPath,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: style,
+        );
+      }
+    }
     final isGroup = GroupType.values.any((type) => type.name == proxy.type);
     final nodeName = isGroup
         ? ref.watch(

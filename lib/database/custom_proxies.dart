@@ -14,6 +14,13 @@ class CustomProxies extends Table {
   TextColumn get emptyOptions =>
       text().map(const StringSetConverter()).nullable()();
 
+  BoolColumn get globalPrepend =>
+      boolean().withDefault(const Constant(false))();
+
+  TextColumn get defaultGroups => text()
+      .map(const StringListConverter())
+      .withDefault(const Constant('[]'))();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -71,6 +78,8 @@ extension RawCustomProxyExt on RawCustomProxy {
       emptyOptions: {
         for (final name in emptyOptions ?? const {}) ?_proxyFields[name],
       },
+      globalPrepend: globalPrepend,
+      defaultGroups: defaultGroups,
     );
   }
 }
@@ -82,6 +91,8 @@ extension CustomProxiesCompanionExt on CustomProxy {
       definition: definition,
       order: Value(order ?? this.order),
       emptyOptions: Value({for (final field in emptyOptions) field.name}),
+      globalPrepend: Value(globalPrepend),
+      defaultGroups: Value(defaultGroups),
     );
   }
 }

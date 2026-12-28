@@ -5422,4 +5422,142 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => 'Не создан';
+
+  @override
+  String get globalPrepend => 'Глобально в начало';
+
+  @override
+  String get globalPrependDesc =>
+      'Автоматически добавлять в начало всех подписок';
+
+  @override
+  String get globalPrependPool => 'Глобальный пул узлов';
+
+  @override
+  String get extraProxies => 'Дополнительные прокси';
+
+  @override
+  String get prependProxies => 'Добавить в начало';
+
+  @override
+  String get appendProxies => 'Добавить в конец';
+
+  @override
+  String get subscriptionProxies => 'Узлы подписки';
+
+  @override
+  String get subscriptionGroups => 'Группы подписки';
+
+  @override
+  String get prependGroups => 'Группы в начале';
+
+  @override
+  String get appendGroups => 'Группы в конце';
+
+  @override
+  String get autoAttachFirstSelect => 'Автодобавление в первую группу select';
+
+  @override
+  String get attachToGroups => 'Добавить в прокси-группы';
+
+  @override
+  String get quickResidentialForm => 'Быстрая форма SOCKS5 / HTTP';
+
+  @override
+  String get importShareLinks => 'Импорт ссылок / Base64';
+
+  @override
+  String get importYamlProxies => 'Импорт YAML-прокси';
+
+  @override
+  String get pickFromLocalProxies => 'Выбрать из локальных прокси';
+
+  @override
+  String get addToPrepend => 'В начало';
+
+  @override
+  String get addToAppend => 'В конец';
+
+  @override
+  String get restoreItem => 'Восстановить';
+
+  @override
+  String get deletedMark => 'Удалено';
+
+  @override
+  String get editedMark => 'Изменено';
+
+  @override
+  String get replaceGroupMembers => 'Заменять участников вместо слияния';
+
+  @override
+  String get chainEntry => 'Вход';
+
+  @override
+  String get chainRelay => 'Транзит';
+
+  @override
+  String get chainExit => 'Выход';
+
+  @override
+  String get chainTargetGroup => 'Целевая группа';
+
+  @override
+  String get chainAddHop => 'Добавить узел';
+
+  @override
+  String get chainPinAsSelect => 'Фиксировать как select при активации';
+
+  @override
+  String get chainNeedTwoHops => 'Добавьте минимум 2 узла (вход и выход)';
+
+  @override
+  String chainCycleWarning(String path) {
+    return 'Обнаружен цикл: $path';
+  }
+
+  @override
+  String chainHopMissingWarning(String name) {
+    return 'Отсутствует узел: $name';
+  }
+
+  @override
+  String get chainCloseConnections => 'Закрыть соединения цепочки';
+
+  @override
+  String get chainConnectionsClosed => 'Соединения цепочки закрыты';
+
+  @override
+  String get chainDisconnectAll => 'Отключить все';
+
+  @override
+  String get chainClearUnused => 'Очистить сохраненные';
+
+  @override
+  String get chainActiveSection => 'Активные';
+
+  @override
+  String get chainSavedSection => 'Сохраненные';
+
+  @override
+  String get chainEmptyTip => 'Цепочек прокси пока нет';
+
+  @override
+  String get chainEntryTip =>
+      'Вход может быть группой или узлом; далее только узлы';
+
+  @override
+  String get customNodesFirst => 'Свои узлы';
+
+  @override
+  String get pinCustomToTop => 'Закрепить свои узлы сверху';
+
+  @override
+  String regexMatchesCount(int count) {
+    return 'Совпадений: $count';
+  }
+
+  @override
+  String get scriptRunsAfterOverrides =>
+      'Выполняется после узлов, групп и цепочек';
 }

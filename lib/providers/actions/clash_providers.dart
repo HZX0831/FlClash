@@ -216,10 +216,52 @@ class ClashProvidersAction extends _$ClashProvidersAction {
     force: force,
   );
 
-  Future<void> applyIfProxiesNamed(Set<String> names) => _applyIf(
-    (profileId) async => (await database.proxyGroupsDao.query(profileId).get())
-        .any((group) => group.proxies?.any(names.contains) ?? false),
-  );
+  Future<void> applyIfProxiesNamed(Set<String> names) async {
+    final profile = ref.read(currentProfileProvider);
+    if (profile == null) {
+      return;
+    }
+    bool referenced = false;
+    if (profile.type == ProfileType.custom) {
+      referenced = (await database.proxyGroupsDao.query(profile.id).get()).any(
+        (group) => group.proxies?.any(names.contains) ?? false,
+      );
+    } else {
+      final enhancement = await database.profileEnhancementsDao.getByProfile(
+        profile.id,
+      );
+      final globalEnabled = enhancement?.enableGlobalProxies ?? true;
+      if (globalEnabled) {
+        final proxies = await database.customProxiesDao.query().get();
+        final excluded = (enhancement?.excludedGlobalProxyIds ?? const [])
+            .toSet();
+        referenced = proxies.any(
+          (p) =>
+              p.globalPrepend &&
+              !excluded.contains(p.id) &&
+              names.contains(p.name),
+        );
+      }
+    }
+    if (!referenced) {
+      final chains = await database.profileProxyChainsDao
+          .query(profile.id)
+          .get();
+      referenced = chains.any(
+        (c) =>
+            c.enabled &&
+            c.hops.any(
+              (hop) =>
+                  hop.kind == ChainHopKind.node && names.contains(hop.name),
+            ),
+      );
+    }
+    if (referenced) {
+      ref
+          .read(setupActionProvider.notifier)
+          .applyProfileDebounce(silence: true);
+    }
+  }
 
   Future<void> _applyIf(
     Future<bool> Function(int profileId) isReferenced, {

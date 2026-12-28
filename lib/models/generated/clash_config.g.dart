@@ -115,6 +115,12 @@ _CustomProxy _$CustomProxyFromJson(Map<String, dynamic> json) => _CustomProxy(
           ?.map((e) => $enumDecode(_$ProxyFieldEnumMap, e))
           .toSet() ??
       const {},
+  globalPrepend: json['globalPrepend'] as bool? ?? false,
+  defaultGroups:
+      (json['defaultGroups'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$CustomProxyToJson(_CustomProxy instance) =>
@@ -125,6 +131,8 @@ Map<String, dynamic> _$CustomProxyToJson(_CustomProxy instance) =>
       'emptyOptions': instance.emptyOptions
           .map((e) => _$ProxyFieldEnumMap[e]!)
           .toList(),
+      'globalPrepend': instance.globalPrepend,
+      'defaultGroups': instance.defaultGroups,
     };
 
 const _$ProxyFieldEnumMap = {

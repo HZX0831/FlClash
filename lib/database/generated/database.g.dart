@@ -3961,8 +3961,40 @@ class $CustomProxiesTable extends CustomProxies
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   ).withConverter<Set<String>?>($CustomProxiesTable.$converteremptyOptionsn);
+  static const VerificationMeta _globalPrependMeta = const VerificationMeta(
+    'globalPrepend',
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, definition, order, emptyOptions];
+  late final GeneratedColumn<bool> globalPrepend = GeneratedColumn<bool>(
+    'global_prepend',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("global_prepend" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<List<String>, String>
+  defaultGroups = GeneratedColumn<String>(
+    'default_groups',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  ).withConverter<List<String>>($CustomProxiesTable.$converterdefaultGroups);
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    definition,
+    order,
+    emptyOptions,
+    globalPrepend,
+    defaultGroups,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -3982,6 +4014,15 @@ class $CustomProxiesTable extends CustomProxies
       context.handle(
         _orderMeta,
         order.isAcceptableOrUnknown(data['order']!, _orderMeta),
+      );
+    }
+    if (data.containsKey('global_prepend')) {
+      context.handle(
+        _globalPrependMeta,
+        globalPrepend.isAcceptableOrUnknown(
+          data['global_prepend']!,
+          _globalPrependMeta,
+        ),
       );
     }
     return context;
@@ -4013,6 +4054,16 @@ class $CustomProxiesTable extends CustomProxies
           data['${effectivePrefix}empty_options'],
         ),
       ),
+      globalPrepend: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}global_prepend'],
+      )!,
+      defaultGroups: $CustomProxiesTable.$converterdefaultGroups.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}default_groups'],
+        )!,
+      ),
     );
   }
 
@@ -4027,6 +4078,8 @@ class $CustomProxiesTable extends CustomProxies
       const StringSetConverter();
   static TypeConverter<Set<String>?, String?> $converteremptyOptionsn =
       NullAwareTypeConverter.wrap($converteremptyOptions);
+  static TypeConverter<List<String>, String> $converterdefaultGroups =
+      const StringListConverter();
 }
 
 class RawCustomProxy extends DataClass implements Insertable<RawCustomProxy> {
@@ -4034,11 +4087,15 @@ class RawCustomProxy extends DataClass implements Insertable<RawCustomProxy> {
   final Map<String, dynamic> definition;
   final String? order;
   final Set<String>? emptyOptions;
+  final bool globalPrepend;
+  final List<String> defaultGroups;
   const RawCustomProxy({
     required this.id,
     required this.definition,
     this.order,
     this.emptyOptions,
+    required this.globalPrepend,
+    required this.defaultGroups,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -4057,6 +4114,12 @@ class RawCustomProxy extends DataClass implements Insertable<RawCustomProxy> {
         $CustomProxiesTable.$converteremptyOptionsn.toSql(emptyOptions),
       );
     }
+    map['global_prepend'] = Variable<bool>(globalPrepend);
+    {
+      map['default_groups'] = Variable<String>(
+        $CustomProxiesTable.$converterdefaultGroups.toSql(defaultGroups),
+      );
+    }
     return map;
   }
 
@@ -4070,6 +4133,8 @@ class RawCustomProxy extends DataClass implements Insertable<RawCustomProxy> {
       emptyOptions: emptyOptions == null && nullToAbsent
           ? const Value.absent()
           : Value(emptyOptions),
+      globalPrepend: Value(globalPrepend),
+      defaultGroups: Value(defaultGroups),
     );
   }
 
@@ -4083,6 +4148,8 @@ class RawCustomProxy extends DataClass implements Insertable<RawCustomProxy> {
       definition: serializer.fromJson<Map<String, dynamic>>(json['definition']),
       order: serializer.fromJson<String?>(json['order']),
       emptyOptions: serializer.fromJson<Set<String>?>(json['emptyOptions']),
+      globalPrepend: serializer.fromJson<bool>(json['globalPrepend']),
+      defaultGroups: serializer.fromJson<List<String>>(json['defaultGroups']),
     );
   }
   @override
@@ -4093,6 +4160,8 @@ class RawCustomProxy extends DataClass implements Insertable<RawCustomProxy> {
       'definition': serializer.toJson<Map<String, dynamic>>(definition),
       'order': serializer.toJson<String?>(order),
       'emptyOptions': serializer.toJson<Set<String>?>(emptyOptions),
+      'globalPrepend': serializer.toJson<bool>(globalPrepend),
+      'defaultGroups': serializer.toJson<List<String>>(defaultGroups),
     };
   }
 
@@ -4101,11 +4170,15 @@ class RawCustomProxy extends DataClass implements Insertable<RawCustomProxy> {
     Map<String, dynamic>? definition,
     Value<String?> order = const Value.absent(),
     Value<Set<String>?> emptyOptions = const Value.absent(),
+    bool? globalPrepend,
+    List<String>? defaultGroups,
   }) => RawCustomProxy(
     id: id ?? this.id,
     definition: definition ?? this.definition,
     order: order.present ? order.value : this.order,
     emptyOptions: emptyOptions.present ? emptyOptions.value : this.emptyOptions,
+    globalPrepend: globalPrepend ?? this.globalPrepend,
+    defaultGroups: defaultGroups ?? this.defaultGroups,
   );
   RawCustomProxy copyWithCompanion(CustomProxiesCompanion data) {
     return RawCustomProxy(
@@ -4117,6 +4190,12 @@ class RawCustomProxy extends DataClass implements Insertable<RawCustomProxy> {
       emptyOptions: data.emptyOptions.present
           ? data.emptyOptions.value
           : this.emptyOptions,
+      globalPrepend: data.globalPrepend.present
+          ? data.globalPrepend.value
+          : this.globalPrepend,
+      defaultGroups: data.defaultGroups.present
+          ? data.defaultGroups.value
+          : this.defaultGroups,
     );
   }
 
@@ -4126,13 +4205,22 @@ class RawCustomProxy extends DataClass implements Insertable<RawCustomProxy> {
           ..write('id: $id, ')
           ..write('definition: $definition, ')
           ..write('order: $order, ')
-          ..write('emptyOptions: $emptyOptions')
+          ..write('emptyOptions: $emptyOptions, ')
+          ..write('globalPrepend: $globalPrepend, ')
+          ..write('defaultGroups: $defaultGroups')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, definition, order, emptyOptions);
+  int get hashCode => Object.hash(
+    id,
+    definition,
+    order,
+    emptyOptions,
+    globalPrepend,
+    defaultGroups,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -4140,7 +4228,9 @@ class RawCustomProxy extends DataClass implements Insertable<RawCustomProxy> {
           other.id == this.id &&
           other.definition == this.definition &&
           other.order == this.order &&
-          other.emptyOptions == this.emptyOptions);
+          other.emptyOptions == this.emptyOptions &&
+          other.globalPrepend == this.globalPrepend &&
+          other.defaultGroups == this.defaultGroups);
 }
 
 class CustomProxiesCompanion extends UpdateCompanion<RawCustomProxy> {
@@ -4148,29 +4238,39 @@ class CustomProxiesCompanion extends UpdateCompanion<RawCustomProxy> {
   final Value<Map<String, dynamic>> definition;
   final Value<String?> order;
   final Value<Set<String>?> emptyOptions;
+  final Value<bool> globalPrepend;
+  final Value<List<String>> defaultGroups;
   const CustomProxiesCompanion({
     this.id = const Value.absent(),
     this.definition = const Value.absent(),
     this.order = const Value.absent(),
     this.emptyOptions = const Value.absent(),
+    this.globalPrepend = const Value.absent(),
+    this.defaultGroups = const Value.absent(),
   });
   CustomProxiesCompanion.insert({
     this.id = const Value.absent(),
     required Map<String, dynamic> definition,
     this.order = const Value.absent(),
     this.emptyOptions = const Value.absent(),
+    this.globalPrepend = const Value.absent(),
+    this.defaultGroups = const Value.absent(),
   }) : definition = Value(definition);
   static Insertable<RawCustomProxy> custom({
     Expression<int>? id,
     Expression<String>? definition,
     Expression<String>? order,
     Expression<String>? emptyOptions,
+    Expression<bool>? globalPrepend,
+    Expression<String>? defaultGroups,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (definition != null) 'definition': definition,
       if (order != null) 'order': order,
       if (emptyOptions != null) 'empty_options': emptyOptions,
+      if (globalPrepend != null) 'global_prepend': globalPrepend,
+      if (defaultGroups != null) 'default_groups': defaultGroups,
     });
   }
 
@@ -4179,12 +4279,16 @@ class CustomProxiesCompanion extends UpdateCompanion<RawCustomProxy> {
     Value<Map<String, dynamic>>? definition,
     Value<String?>? order,
     Value<Set<String>?>? emptyOptions,
+    Value<bool>? globalPrepend,
+    Value<List<String>>? defaultGroups,
   }) {
     return CustomProxiesCompanion(
       id: id ?? this.id,
       definition: definition ?? this.definition,
       order: order ?? this.order,
       emptyOptions: emptyOptions ?? this.emptyOptions,
+      globalPrepend: globalPrepend ?? this.globalPrepend,
+      defaultGroups: defaultGroups ?? this.defaultGroups,
     );
   }
 
@@ -4207,6 +4311,14 @@ class CustomProxiesCompanion extends UpdateCompanion<RawCustomProxy> {
         $CustomProxiesTable.$converteremptyOptionsn.toSql(emptyOptions.value),
       );
     }
+    if (globalPrepend.present) {
+      map['global_prepend'] = Variable<bool>(globalPrepend.value);
+    }
+    if (defaultGroups.present) {
+      map['default_groups'] = Variable<String>(
+        $CustomProxiesTable.$converterdefaultGroups.toSql(defaultGroups.value),
+      );
+    }
     return map;
   }
 
@@ -4216,7 +4328,9 @@ class CustomProxiesCompanion extends UpdateCompanion<RawCustomProxy> {
           ..write('id: $id, ')
           ..write('definition: $definition, ')
           ..write('order: $order, ')
-          ..write('emptyOptions: $emptyOptions')
+          ..write('emptyOptions: $emptyOptions, ')
+          ..write('globalPrepend: $globalPrepend, ')
+          ..write('defaultGroups: $defaultGroups')
           ..write(')'))
         .toString();
   }
@@ -4487,6 +4601,782 @@ class ProxyDialersCompanion extends UpdateCompanion<RawProxyDialer> {
           ..write('proxyId: $proxyId, ')
           ..write('target: $target, ')
           ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ProfileEnhancementsTable extends ProfileEnhancements
+    with TableInfo<$ProfileEnhancementsTable, RawProfileEnhancement> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProfileEnhancementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<int> profileId = GeneratedColumn<int>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES profiles (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _dataMeta = const VerificationMeta('data');
+  @override
+  late final GeneratedColumn<String> data = GeneratedColumn<String>(
+    'data',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [profileId, data];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'profile_enhancements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RawProfileEnhancement> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    }
+    if (data.containsKey('data')) {
+      context.handle(
+        _dataMeta,
+        this.data.isAcceptableOrUnknown(data['data']!, _dataMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {profileId};
+  @override
+  RawProfileEnhancement map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RawProfileEnhancement(
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      data: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}data'],
+      )!,
+    );
+  }
+
+  @override
+  $ProfileEnhancementsTable createAlias(String alias) {
+    return $ProfileEnhancementsTable(attachedDatabase, alias);
+  }
+}
+
+class RawProfileEnhancement extends DataClass
+    implements Insertable<RawProfileEnhancement> {
+  final int profileId;
+  final String data;
+  const RawProfileEnhancement({required this.profileId, required this.data});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['profile_id'] = Variable<int>(profileId);
+    map['data'] = Variable<String>(data);
+    return map;
+  }
+
+  ProfileEnhancementsCompanion toCompanion(bool nullToAbsent) {
+    return ProfileEnhancementsCompanion(
+      profileId: Value(profileId),
+      data: Value(data),
+    );
+  }
+
+  factory RawProfileEnhancement.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RawProfileEnhancement(
+      profileId: serializer.fromJson<int>(json['profileId']),
+      data: serializer.fromJson<String>(json['data']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'profileId': serializer.toJson<int>(profileId),
+      'data': serializer.toJson<String>(data),
+    };
+  }
+
+  RawProfileEnhancement copyWith({int? profileId, String? data}) =>
+      RawProfileEnhancement(
+        profileId: profileId ?? this.profileId,
+        data: data ?? this.data,
+      );
+  RawProfileEnhancement copyWithCompanion(ProfileEnhancementsCompanion data) {
+    return RawProfileEnhancement(
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      data: data.data.present ? data.data.value : this.data,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RawProfileEnhancement(')
+          ..write('profileId: $profileId, ')
+          ..write('data: $data')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(profileId, data);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RawProfileEnhancement &&
+          other.profileId == this.profileId &&
+          other.data == this.data);
+}
+
+class ProfileEnhancementsCompanion
+    extends UpdateCompanion<RawProfileEnhancement> {
+  final Value<int> profileId;
+  final Value<String> data;
+  const ProfileEnhancementsCompanion({
+    this.profileId = const Value.absent(),
+    this.data = const Value.absent(),
+  });
+  ProfileEnhancementsCompanion.insert({
+    this.profileId = const Value.absent(),
+    this.data = const Value.absent(),
+  });
+  static Insertable<RawProfileEnhancement> custom({
+    Expression<int>? profileId,
+    Expression<String>? data,
+  }) {
+    return RawValuesInsertable({
+      if (profileId != null) 'profile_id': profileId,
+      if (data != null) 'data': data,
+    });
+  }
+
+  ProfileEnhancementsCompanion copyWith({
+    Value<int>? profileId,
+    Value<String>? data,
+  }) {
+    return ProfileEnhancementsCompanion(
+      profileId: profileId ?? this.profileId,
+      data: data ?? this.data,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (profileId.present) {
+      map['profile_id'] = Variable<int>(profileId.value);
+    }
+    if (data.present) {
+      map['data'] = Variable<String>(data.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProfileEnhancementsCompanion(')
+          ..write('profileId: $profileId, ')
+          ..write('data: $data')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ProfileProxyChainsTable extends ProfileProxyChains
+    with TableInfo<$ProfileProxyChainsTable, RawProxyChain> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProfileProxyChainsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<int> profileId = GeneratedColumn<int>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES profiles (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _targetGroupMeta = const VerificationMeta(
+    'targetGroup',
+  );
+  @override
+  late final GeneratedColumn<String> targetGroup = GeneratedColumn<String>(
+    'target_group',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<List<ChainHop>, String> hops =
+      GeneratedColumn<String>(
+        'hops',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('[]'),
+      ).withConverter<List<ChainHop>>($ProfileProxyChainsTable.$converterhops);
+  static const VerificationMeta _enabledMeta = const VerificationMeta(
+    'enabled',
+  );
+  @override
+  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
+    'enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _pinGroupAsSelectMeta = const VerificationMeta(
+    'pinGroupAsSelect',
+  );
+  @override
+  late final GeneratedColumn<bool> pinGroupAsSelect = GeneratedColumn<bool>(
+    'pin_group_as_select',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("pin_group_as_select" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _previousSelectionMeta = const VerificationMeta(
+    'previousSelection',
+  );
+  @override
+  late final GeneratedColumn<String> previousSelection =
+      GeneratedColumn<String>(
+        'previous_selection',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _orderMeta = const VerificationMeta('order');
+  @override
+  late final GeneratedColumn<String> order = GeneratedColumn<String>(
+    'order',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    profileId,
+    targetGroup,
+    name,
+    hops,
+    enabled,
+    pinGroupAsSelect,
+    previousSelection,
+    order,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'profile_proxy_chains';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RawProxyChain> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('target_group')) {
+      context.handle(
+        _targetGroupMeta,
+        targetGroup.isAcceptableOrUnknown(
+          data['target_group']!,
+          _targetGroupMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_targetGroupMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('enabled')) {
+      context.handle(
+        _enabledMeta,
+        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
+      );
+    }
+    if (data.containsKey('pin_group_as_select')) {
+      context.handle(
+        _pinGroupAsSelectMeta,
+        pinGroupAsSelect.isAcceptableOrUnknown(
+          data['pin_group_as_select']!,
+          _pinGroupAsSelectMeta,
+        ),
+      );
+    }
+    if (data.containsKey('previous_selection')) {
+      context.handle(
+        _previousSelectionMeta,
+        previousSelection.isAcceptableOrUnknown(
+          data['previous_selection']!,
+          _previousSelectionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('order')) {
+      context.handle(
+        _orderMeta,
+        order.isAcceptableOrUnknown(data['order']!, _orderMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RawProxyChain map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RawProxyChain(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      targetGroup: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_group'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      hops: $ProfileProxyChainsTable.$converterhops.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}hops'],
+        )!,
+      ),
+      enabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}enabled'],
+      )!,
+      pinGroupAsSelect: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}pin_group_as_select'],
+      )!,
+      previousSelection: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}previous_selection'],
+      ),
+      order: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}order'],
+      ),
+    );
+  }
+
+  @override
+  $ProfileProxyChainsTable createAlias(String alias) {
+    return $ProfileProxyChainsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<List<ChainHop>, String> $converterhops =
+      const ChainHopListConverter();
+}
+
+class RawProxyChain extends DataClass implements Insertable<RawProxyChain> {
+  final int id;
+  final int profileId;
+  final String targetGroup;
+  final String name;
+  final List<ChainHop> hops;
+  final bool enabled;
+  final bool pinGroupAsSelect;
+  final String? previousSelection;
+  final String? order;
+  const RawProxyChain({
+    required this.id,
+    required this.profileId,
+    required this.targetGroup,
+    required this.name,
+    required this.hops,
+    required this.enabled,
+    required this.pinGroupAsSelect,
+    this.previousSelection,
+    this.order,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['profile_id'] = Variable<int>(profileId);
+    map['target_group'] = Variable<String>(targetGroup);
+    map['name'] = Variable<String>(name);
+    {
+      map['hops'] = Variable<String>(
+        $ProfileProxyChainsTable.$converterhops.toSql(hops),
+      );
+    }
+    map['enabled'] = Variable<bool>(enabled);
+    map['pin_group_as_select'] = Variable<bool>(pinGroupAsSelect);
+    if (!nullToAbsent || previousSelection != null) {
+      map['previous_selection'] = Variable<String>(previousSelection);
+    }
+    if (!nullToAbsent || order != null) {
+      map['order'] = Variable<String>(order);
+    }
+    return map;
+  }
+
+  ProfileProxyChainsCompanion toCompanion(bool nullToAbsent) {
+    return ProfileProxyChainsCompanion(
+      id: Value(id),
+      profileId: Value(profileId),
+      targetGroup: Value(targetGroup),
+      name: Value(name),
+      hops: Value(hops),
+      enabled: Value(enabled),
+      pinGroupAsSelect: Value(pinGroupAsSelect),
+      previousSelection: previousSelection == null && nullToAbsent
+          ? const Value.absent()
+          : Value(previousSelection),
+      order: order == null && nullToAbsent
+          ? const Value.absent()
+          : Value(order),
+    );
+  }
+
+  factory RawProxyChain.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RawProxyChain(
+      id: serializer.fromJson<int>(json['id']),
+      profileId: serializer.fromJson<int>(json['profileId']),
+      targetGroup: serializer.fromJson<String>(json['targetGroup']),
+      name: serializer.fromJson<String>(json['name']),
+      hops: serializer.fromJson<List<ChainHop>>(json['hops']),
+      enabled: serializer.fromJson<bool>(json['enabled']),
+      pinGroupAsSelect: serializer.fromJson<bool>(json['pinGroupAsSelect']),
+      previousSelection: serializer.fromJson<String?>(
+        json['previousSelection'],
+      ),
+      order: serializer.fromJson<String?>(json['order']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'profileId': serializer.toJson<int>(profileId),
+      'targetGroup': serializer.toJson<String>(targetGroup),
+      'name': serializer.toJson<String>(name),
+      'hops': serializer.toJson<List<ChainHop>>(hops),
+      'enabled': serializer.toJson<bool>(enabled),
+      'pinGroupAsSelect': serializer.toJson<bool>(pinGroupAsSelect),
+      'previousSelection': serializer.toJson<String?>(previousSelection),
+      'order': serializer.toJson<String?>(order),
+    };
+  }
+
+  RawProxyChain copyWith({
+    int? id,
+    int? profileId,
+    String? targetGroup,
+    String? name,
+    List<ChainHop>? hops,
+    bool? enabled,
+    bool? pinGroupAsSelect,
+    Value<String?> previousSelection = const Value.absent(),
+    Value<String?> order = const Value.absent(),
+  }) => RawProxyChain(
+    id: id ?? this.id,
+    profileId: profileId ?? this.profileId,
+    targetGroup: targetGroup ?? this.targetGroup,
+    name: name ?? this.name,
+    hops: hops ?? this.hops,
+    enabled: enabled ?? this.enabled,
+    pinGroupAsSelect: pinGroupAsSelect ?? this.pinGroupAsSelect,
+    previousSelection: previousSelection.present
+        ? previousSelection.value
+        : this.previousSelection,
+    order: order.present ? order.value : this.order,
+  );
+  RawProxyChain copyWithCompanion(ProfileProxyChainsCompanion data) {
+    return RawProxyChain(
+      id: data.id.present ? data.id.value : this.id,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      targetGroup: data.targetGroup.present
+          ? data.targetGroup.value
+          : this.targetGroup,
+      name: data.name.present ? data.name.value : this.name,
+      hops: data.hops.present ? data.hops.value : this.hops,
+      enabled: data.enabled.present ? data.enabled.value : this.enabled,
+      pinGroupAsSelect: data.pinGroupAsSelect.present
+          ? data.pinGroupAsSelect.value
+          : this.pinGroupAsSelect,
+      previousSelection: data.previousSelection.present
+          ? data.previousSelection.value
+          : this.previousSelection,
+      order: data.order.present ? data.order.value : this.order,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RawProxyChain(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('targetGroup: $targetGroup, ')
+          ..write('name: $name, ')
+          ..write('hops: $hops, ')
+          ..write('enabled: $enabled, ')
+          ..write('pinGroupAsSelect: $pinGroupAsSelect, ')
+          ..write('previousSelection: $previousSelection, ')
+          ..write('order: $order')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    profileId,
+    targetGroup,
+    name,
+    hops,
+    enabled,
+    pinGroupAsSelect,
+    previousSelection,
+    order,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RawProxyChain &&
+          other.id == this.id &&
+          other.profileId == this.profileId &&
+          other.targetGroup == this.targetGroup &&
+          other.name == this.name &&
+          other.hops == this.hops &&
+          other.enabled == this.enabled &&
+          other.pinGroupAsSelect == this.pinGroupAsSelect &&
+          other.previousSelection == this.previousSelection &&
+          other.order == this.order);
+}
+
+class ProfileProxyChainsCompanion extends UpdateCompanion<RawProxyChain> {
+  final Value<int> id;
+  final Value<int> profileId;
+  final Value<String> targetGroup;
+  final Value<String> name;
+  final Value<List<ChainHop>> hops;
+  final Value<bool> enabled;
+  final Value<bool> pinGroupAsSelect;
+  final Value<String?> previousSelection;
+  final Value<String?> order;
+  const ProfileProxyChainsCompanion({
+    this.id = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.targetGroup = const Value.absent(),
+    this.name = const Value.absent(),
+    this.hops = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.pinGroupAsSelect = const Value.absent(),
+    this.previousSelection = const Value.absent(),
+    this.order = const Value.absent(),
+  });
+  ProfileProxyChainsCompanion.insert({
+    this.id = const Value.absent(),
+    required int profileId,
+    required String targetGroup,
+    required String name,
+    this.hops = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.pinGroupAsSelect = const Value.absent(),
+    this.previousSelection = const Value.absent(),
+    this.order = const Value.absent(),
+  }) : profileId = Value(profileId),
+       targetGroup = Value(targetGroup),
+       name = Value(name);
+  static Insertable<RawProxyChain> custom({
+    Expression<int>? id,
+    Expression<int>? profileId,
+    Expression<String>? targetGroup,
+    Expression<String>? name,
+    Expression<String>? hops,
+    Expression<bool>? enabled,
+    Expression<bool>? pinGroupAsSelect,
+    Expression<String>? previousSelection,
+    Expression<String>? order,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (profileId != null) 'profile_id': profileId,
+      if (targetGroup != null) 'target_group': targetGroup,
+      if (name != null) 'name': name,
+      if (hops != null) 'hops': hops,
+      if (enabled != null) 'enabled': enabled,
+      if (pinGroupAsSelect != null) 'pin_group_as_select': pinGroupAsSelect,
+      if (previousSelection != null) 'previous_selection': previousSelection,
+      if (order != null) 'order': order,
+    });
+  }
+
+  ProfileProxyChainsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? profileId,
+    Value<String>? targetGroup,
+    Value<String>? name,
+    Value<List<ChainHop>>? hops,
+    Value<bool>? enabled,
+    Value<bool>? pinGroupAsSelect,
+    Value<String?>? previousSelection,
+    Value<String?>? order,
+  }) {
+    return ProfileProxyChainsCompanion(
+      id: id ?? this.id,
+      profileId: profileId ?? this.profileId,
+      targetGroup: targetGroup ?? this.targetGroup,
+      name: name ?? this.name,
+      hops: hops ?? this.hops,
+      enabled: enabled ?? this.enabled,
+      pinGroupAsSelect: pinGroupAsSelect ?? this.pinGroupAsSelect,
+      previousSelection: previousSelection ?? this.previousSelection,
+      order: order ?? this.order,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<int>(profileId.value);
+    }
+    if (targetGroup.present) {
+      map['target_group'] = Variable<String>(targetGroup.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (hops.present) {
+      map['hops'] = Variable<String>(
+        $ProfileProxyChainsTable.$converterhops.toSql(hops.value),
+      );
+    }
+    if (enabled.present) {
+      map['enabled'] = Variable<bool>(enabled.value);
+    }
+    if (pinGroupAsSelect.present) {
+      map['pin_group_as_select'] = Variable<bool>(pinGroupAsSelect.value);
+    }
+    if (previousSelection.present) {
+      map['previous_selection'] = Variable<String>(previousSelection.value);
+    }
+    if (order.present) {
+      map['order'] = Variable<String>(order.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProfileProxyChainsCompanion(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('targetGroup: $targetGroup, ')
+          ..write('name: $name, ')
+          ..write('hops: $hops, ')
+          ..write('enabled: $enabled, ')
+          ..write('pinGroupAsSelect: $pinGroupAsSelect, ')
+          ..write('previousSelection: $previousSelection, ')
+          ..write('order: $order')
           ..write(')'))
         .toString();
   }
@@ -5520,6 +6410,10 @@ abstract class _$Database extends GeneratedDatabase {
   late final $ClashProvidersTable clashProviders = $ClashProvidersTable(this);
   late final $CustomProxiesTable customProxies = $CustomProxiesTable(this);
   late final $ProxyDialersTable proxyDialers = $ProxyDialersTable(this);
+  late final $ProfileEnhancementsTable profileEnhancements =
+      $ProfileEnhancementsTable(this);
+  late final $ProfileProxyChainsTable profileProxyChains =
+      $ProfileProxyChainsTable(this);
   late final $IpQualitiesTable ipQualities = $IpQualitiesTable(this);
   late final $MitmModulesTable mitmModules = $MitmModulesTable(this);
   late final Index idxRuleTarget = Index(
@@ -5538,6 +6432,10 @@ abstract class _$Database extends GeneratedDatabase {
     'last_accessed_url',
     'CREATE INDEX last_accessed_url ON icon_records (last_accessed, url)',
   );
+  late final Index idxProxyChainsProfileOrder = Index(
+    'idx_proxy_chains_profile_order',
+    'CREATE INDEX idx_proxy_chains_profile_order ON profile_proxy_chains (profile_id, "order")',
+  );
   late final ProfilesDao profilesDao = ProfilesDao(this as Database);
   late final ScriptsDao scriptsDao = ScriptsDao(this as Database);
   late final RulesDao rulesDao = RulesDao(this as Database);
@@ -5553,6 +6451,10 @@ abstract class _$Database extends GeneratedDatabase {
   late final ProxyDialersDao proxyDialersDao = ProxyDialersDao(
     this as Database,
   );
+  late final ProfileEnhancementsDao profileEnhancementsDao =
+      ProfileEnhancementsDao(this as Database);
+  late final ProfileProxyChainsDao profileProxyChainsDao =
+      ProfileProxyChainsDao(this as Database);
   late final IpQualitiesDao ipQualitiesDao = IpQualitiesDao(this as Database);
   late final MitmModulesDao mitmModulesDao = MitmModulesDao(this as Database);
   @override
@@ -5570,12 +6472,15 @@ abstract class _$Database extends GeneratedDatabase {
     clashProviders,
     customProxies,
     proxyDialers,
+    profileEnhancements,
+    profileProxyChains,
     ipQualities,
     mitmModules,
     idxRuleTarget,
     idxRulesProfileOrder,
     idxProxyGroupsProfileOrder,
     lastAccessedUrl,
+    idxProxyChainsProfileOrder,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -5620,6 +6525,20 @@ abstract class _$Database extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('proxy_dialers', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'profiles',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('profile_enhancements', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'profiles',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('profile_proxy_chains', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -5741,6 +6660,49 @@ final class $$ProfilesTableReferences
     ).filter((f) => f.profileId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_proxyDialersRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $ProfileEnhancementsTable,
+    List<RawProfileEnhancement>
+  >
+  _profileEnhancementsRefsTable(_$Database db) => MultiTypedResultKey.fromTable(
+    db.profileEnhancements,
+    aliasName: 'profiles__id__profile_enhancements__profile_id',
+  );
+
+  $$ProfileEnhancementsTableProcessedTableManager get profileEnhancementsRefs {
+    final manager = $$ProfileEnhancementsTableTableManager(
+      $_db,
+      $_db.profileEnhancements,
+    ).filter((f) => f.profileId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _profileEnhancementsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ProfileProxyChainsTable, List<RawProxyChain>>
+  _profileProxyChainsRefsTable(_$Database db) => MultiTypedResultKey.fromTable(
+    db.profileProxyChains,
+    aliasName: 'profiles__id__profile_proxy_chains__profile_id',
+  );
+
+  $$ProfileProxyChainsTableProcessedTableManager get profileProxyChainsRefs {
+    final manager = $$ProfileProxyChainsTableTableManager(
+      $_db,
+      $_db.profileProxyChains,
+    ).filter((f) => f.profileId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _profileProxyChainsRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -5956,6 +6918,56 @@ class $$ProfilesTableFilterComposer
           }) => $$ProxyDialersTableFilterComposer(
             $db: $db,
             $table: $db.proxyDialers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> profileEnhancementsRefs(
+    Expression<bool> Function($$ProfileEnhancementsTableFilterComposer f) f,
+  ) {
+    final $$ProfileEnhancementsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.profileEnhancements,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfileEnhancementsTableFilterComposer(
+            $db: $db,
+            $table: $db.profileEnhancements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> profileProxyChainsRefs(
+    Expression<bool> Function($$ProfileProxyChainsTableFilterComposer f) f,
+  ) {
+    final $$ProfileProxyChainsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.profileProxyChains,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfileProxyChainsTableFilterComposer(
+            $db: $db,
+            $table: $db.profileProxyChains,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6261,6 +7273,58 @@ class $$ProfilesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> profileEnhancementsRefs<T extends Object>(
+    Expression<T> Function($$ProfileEnhancementsTableAnnotationComposer a) f,
+  ) {
+    final $$ProfileEnhancementsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.profileEnhancements,
+          getReferencedColumn: (t) => t.profileId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ProfileEnhancementsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.profileEnhancements,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> profileProxyChainsRefs<T extends Object>(
+    Expression<T> Function($$ProfileProxyChainsTableAnnotationComposer a) f,
+  ) {
+    final $$ProfileProxyChainsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.profileProxyChains,
+          getReferencedColumn: (t) => t.profileId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ProfileProxyChainsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.profileProxyChains,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$ProfilesTableTableManager
@@ -6281,6 +7345,8 @@ class $$ProfilesTableTableManager
             bool disabledRulesRefs,
             bool proxyGroupsRefs,
             bool proxyDialersRefs,
+            bool profileEnhancementsRefs,
+            bool profileProxyChainsRefs,
           })
         > {
   $$ProfilesTableTableManager(_$Database db, $ProfilesTable table)
@@ -6394,6 +7460,8 @@ class $$ProfilesTableTableManager
                 disabledRulesRefs = false,
                 proxyGroupsRefs = false,
                 proxyDialersRefs = false,
+                profileEnhancementsRefs = false,
+                profileProxyChainsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -6402,6 +7470,8 @@ class $$ProfilesTableTableManager
                     if (disabledRulesRefs) db.disabledRules,
                     if (proxyGroupsRefs) db.proxyGroups,
                     if (proxyDialersRefs) db.proxyDialers,
+                    if (profileEnhancementsRefs) db.profileEnhancements,
+                    if (profileProxyChainsRefs) db.profileProxyChains,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -6486,6 +7556,46 @@ class $$ProfilesTableTableManager
                           referencedColumn: 'profile_id',
                           typedResults: items,
                         ),
+                      if (profileEnhancementsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          RawProfile,
+                          $ProfilesTable,
+                          RawProfileEnhancement,
+                          $ProfileEnhancementsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProfilesTableReferences
+                              ._profileEnhancementsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProfilesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).profileEnhancementsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'profile_id',
+                          typedResults: items,
+                        ),
+                      if (profileProxyChainsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          RawProfile,
+                          $ProfilesTable,
+                          RawProxyChain,
+                          $ProfileProxyChainsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProfilesTableReferences
+                              ._profileProxyChainsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProfilesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).profileProxyChainsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'profile_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -6511,6 +7621,8 @@ typedef $$ProfilesTableProcessedTableManager =
         bool disabledRulesRefs,
         bool proxyGroupsRefs,
         bool proxyDialersRefs,
+        bool profileEnhancementsRefs,
+        bool profileProxyChainsRefs,
       })
     >;
 typedef $$ScriptsTableCreateCompanionBuilder =
@@ -8586,6 +9698,8 @@ typedef $$CustomProxiesTableCreateCompanionBuilder =
       required Map<String, dynamic> definition,
       Value<String?> order,
       Value<Set<String>?> emptyOptions,
+      Value<bool> globalPrepend,
+      Value<List<String>> defaultGroups,
     });
 typedef $$CustomProxiesTableUpdateCompanionBuilder =
     CustomProxiesCompanion Function({
@@ -8593,6 +9707,8 @@ typedef $$CustomProxiesTableUpdateCompanionBuilder =
       Value<Map<String, dynamic>> definition,
       Value<String?> order,
       Value<Set<String>?> emptyOptions,
+      Value<bool> globalPrepend,
+      Value<List<String>> defaultGroups,
     });
 
 final class $$CustomProxiesTableReferences
@@ -8657,6 +9773,17 @@ class $$CustomProxiesTableFilterComposer
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
+  ColumnFilters<bool> get globalPrepend => $composableBuilder(
+    column: $table.globalPrepend,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<List<String>, List<String>, String>
+  get defaultGroups => $composableBuilder(
+    column: $table.defaultGroups,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
   Expression<bool> proxyDialersRefs(
     Expression<bool> Function($$ProxyDialersTableFilterComposer f) f,
   ) {
@@ -8711,6 +9838,16 @@ class $$CustomProxiesTableOrderingComposer
     column: $table.emptyOptions,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get globalPrepend => $composableBuilder(
+    column: $table.globalPrepend,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get defaultGroups => $composableBuilder(
+    column: $table.defaultGroups,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$CustomProxiesTableAnnotationComposer
@@ -8737,6 +9874,17 @@ class $$CustomProxiesTableAnnotationComposer
   GeneratedColumnWithTypeConverter<Set<String>?, String> get emptyOptions =>
       $composableBuilder(
         column: $table.emptyOptions,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<bool> get globalPrepend => $composableBuilder(
+    column: $table.globalPrepend,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<List<String>, String> get defaultGroups =>
+      $composableBuilder(
+        column: $table.defaultGroups,
         builder: (column) => column,
       );
 
@@ -8798,11 +9946,15 @@ class $$CustomProxiesTableTableManager
                 Value<Map<String, dynamic>> definition = const Value.absent(),
                 Value<String?> order = const Value.absent(),
                 Value<Set<String>?> emptyOptions = const Value.absent(),
+                Value<bool> globalPrepend = const Value.absent(),
+                Value<List<String>> defaultGroups = const Value.absent(),
               }) => CustomProxiesCompanion(
                 id: id,
                 definition: definition,
                 order: order,
                 emptyOptions: emptyOptions,
+                globalPrepend: globalPrepend,
+                defaultGroups: defaultGroups,
               ),
           createCompanionCallback:
               ({
@@ -8810,11 +9962,15 @@ class $$CustomProxiesTableTableManager
                 required Map<String, dynamic> definition,
                 Value<String?> order = const Value.absent(),
                 Value<Set<String>?> emptyOptions = const Value.absent(),
+                Value<bool> globalPrepend = const Value.absent(),
+                Value<List<String>> defaultGroups = const Value.absent(),
               }) => CustomProxiesCompanion.insert(
                 id: id,
                 definition: definition,
                 order: order,
                 emptyOptions: emptyOptions,
+                globalPrepend: globalPrepend,
+                defaultGroups: defaultGroups,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -9237,6 +10393,687 @@ typedef $$ProxyDialersTableProcessedTableManager =
       (RawProxyDialer, $$ProxyDialersTableReferences),
       RawProxyDialer,
       PrefetchHooks Function({bool profileId, bool proxyId})
+    >;
+typedef $$ProfileEnhancementsTableCreateCompanionBuilder =
+    ProfileEnhancementsCompanion Function({
+      Value<int> profileId,
+      Value<String> data,
+    });
+typedef $$ProfileEnhancementsTableUpdateCompanionBuilder =
+    ProfileEnhancementsCompanion Function({
+      Value<int> profileId,
+      Value<String> data,
+    });
+
+final class $$ProfileEnhancementsTableReferences
+    extends
+        BaseReferences<
+          _$Database,
+          $ProfileEnhancementsTable,
+          RawProfileEnhancement
+        > {
+  $$ProfileEnhancementsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ProfilesTable _profileIdTable(_$Database db) =>
+      db.profiles.createAlias('profile_enhancements__profile_id__profiles__id');
+
+  $$ProfilesTableProcessedTableManager get profileId {
+    final $_column = $_itemColumn<int>('profile_id')!;
+
+    final manager = $$ProfilesTableTableManager(
+      $_db,
+      $_db.profiles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_profileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ProfileEnhancementsTableFilterComposer
+    extends Composer<_$Database, $ProfileEnhancementsTable> {
+  $$ProfileEnhancementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProfilesTableFilterComposer get profileId {
+    final $$ProfilesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableFilterComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProfileEnhancementsTableOrderingComposer
+    extends Composer<_$Database, $ProfileEnhancementsTable> {
+  $$ProfileEnhancementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProfilesTableOrderingComposer get profileId {
+    final $$ProfilesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableOrderingComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProfileEnhancementsTableAnnotationComposer
+    extends Composer<_$Database, $ProfileEnhancementsTable> {
+  $$ProfileEnhancementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get data =>
+      $composableBuilder(column: $table.data, builder: (column) => column);
+
+  $$ProfilesTableAnnotationComposer get profileId {
+    final $$ProfilesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProfileEnhancementsTableTableManager
+    extends
+        RootTableManager<
+          _$Database,
+          $ProfileEnhancementsTable,
+          RawProfileEnhancement,
+          $$ProfileEnhancementsTableFilterComposer,
+          $$ProfileEnhancementsTableOrderingComposer,
+          $$ProfileEnhancementsTableAnnotationComposer,
+          $$ProfileEnhancementsTableCreateCompanionBuilder,
+          $$ProfileEnhancementsTableUpdateCompanionBuilder,
+          (RawProfileEnhancement, $$ProfileEnhancementsTableReferences),
+          RawProfileEnhancement,
+          PrefetchHooks Function({bool profileId})
+        > {
+  $$ProfileEnhancementsTableTableManager(
+    _$Database db,
+    $ProfileEnhancementsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProfileEnhancementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProfileEnhancementsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$ProfileEnhancementsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> profileId = const Value.absent(),
+                Value<String> data = const Value.absent(),
+              }) => ProfileEnhancementsCompanion(
+                profileId: profileId,
+                data: data,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> profileId = const Value.absent(),
+                Value<String> data = const Value.absent(),
+              }) => ProfileEnhancementsCompanion.insert(
+                profileId: profileId,
+                data: data,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ProfileEnhancementsTable, RawProfileEnhancement>(
+                    table,
+                  ),
+                  $$ProfileEnhancementsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({profileId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (profileId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.profileId,
+                                referencedTable:
+                                    $$ProfileEnhancementsTableReferences
+                                        ._profileIdTable(db),
+                                referencedColumn:
+                                    $$ProfileEnhancementsTableReferences
+                                        ._profileIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ProfileEnhancementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$Database,
+      $ProfileEnhancementsTable,
+      RawProfileEnhancement,
+      $$ProfileEnhancementsTableFilterComposer,
+      $$ProfileEnhancementsTableOrderingComposer,
+      $$ProfileEnhancementsTableAnnotationComposer,
+      $$ProfileEnhancementsTableCreateCompanionBuilder,
+      $$ProfileEnhancementsTableUpdateCompanionBuilder,
+      (RawProfileEnhancement, $$ProfileEnhancementsTableReferences),
+      RawProfileEnhancement,
+      PrefetchHooks Function({bool profileId})
+    >;
+typedef $$ProfileProxyChainsTableCreateCompanionBuilder =
+    ProfileProxyChainsCompanion Function({
+      Value<int> id,
+      required int profileId,
+      required String targetGroup,
+      required String name,
+      Value<List<ChainHop>> hops,
+      Value<bool> enabled,
+      Value<bool> pinGroupAsSelect,
+      Value<String?> previousSelection,
+      Value<String?> order,
+    });
+typedef $$ProfileProxyChainsTableUpdateCompanionBuilder =
+    ProfileProxyChainsCompanion Function({
+      Value<int> id,
+      Value<int> profileId,
+      Value<String> targetGroup,
+      Value<String> name,
+      Value<List<ChainHop>> hops,
+      Value<bool> enabled,
+      Value<bool> pinGroupAsSelect,
+      Value<String?> previousSelection,
+      Value<String?> order,
+    });
+
+final class $$ProfileProxyChainsTableReferences
+    extends
+        BaseReferences<_$Database, $ProfileProxyChainsTable, RawProxyChain> {
+  $$ProfileProxyChainsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ProfilesTable _profileIdTable(_$Database db) =>
+      db.profiles.createAlias('profile_proxy_chains__profile_id__profiles__id');
+
+  $$ProfilesTableProcessedTableManager get profileId {
+    final $_column = $_itemColumn<int>('profile_id')!;
+
+    final manager = $$ProfilesTableTableManager(
+      $_db,
+      $_db.profiles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_profileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ProfileProxyChainsTableFilterComposer
+    extends Composer<_$Database, $ProfileProxyChainsTable> {
+  $$ProfileProxyChainsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetGroup => $composableBuilder(
+    column: $table.targetGroup,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<List<ChainHop>, List<ChainHop>, String>
+  get hops => $composableBuilder(
+    column: $table.hops,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get pinGroupAsSelect => $composableBuilder(
+    column: $table.pinGroupAsSelect,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get previousSelection => $composableBuilder(
+    column: $table.previousSelection,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get order => $composableBuilder(
+    column: $table.order,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProfilesTableFilterComposer get profileId {
+    final $$ProfilesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableFilterComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProfileProxyChainsTableOrderingComposer
+    extends Composer<_$Database, $ProfileProxyChainsTable> {
+  $$ProfileProxyChainsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetGroup => $composableBuilder(
+    column: $table.targetGroup,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hops => $composableBuilder(
+    column: $table.hops,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get pinGroupAsSelect => $composableBuilder(
+    column: $table.pinGroupAsSelect,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get previousSelection => $composableBuilder(
+    column: $table.previousSelection,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get order => $composableBuilder(
+    column: $table.order,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProfilesTableOrderingComposer get profileId {
+    final $$ProfilesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableOrderingComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProfileProxyChainsTableAnnotationComposer
+    extends Composer<_$Database, $ProfileProxyChainsTable> {
+  $$ProfileProxyChainsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get targetGroup => $composableBuilder(
+    column: $table.targetGroup,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<List<ChainHop>, String> get hops =>
+      $composableBuilder(column: $table.hops, builder: (column) => column);
+
+  GeneratedColumn<bool> get enabled =>
+      $composableBuilder(column: $table.enabled, builder: (column) => column);
+
+  GeneratedColumn<bool> get pinGroupAsSelect => $composableBuilder(
+    column: $table.pinGroupAsSelect,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get previousSelection => $composableBuilder(
+    column: $table.previousSelection,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get order =>
+      $composableBuilder(column: $table.order, builder: (column) => column);
+
+  $$ProfilesTableAnnotationComposer get profileId {
+    final $$ProfilesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProfileProxyChainsTableTableManager
+    extends
+        RootTableManager<
+          _$Database,
+          $ProfileProxyChainsTable,
+          RawProxyChain,
+          $$ProfileProxyChainsTableFilterComposer,
+          $$ProfileProxyChainsTableOrderingComposer,
+          $$ProfileProxyChainsTableAnnotationComposer,
+          $$ProfileProxyChainsTableCreateCompanionBuilder,
+          $$ProfileProxyChainsTableUpdateCompanionBuilder,
+          (RawProxyChain, $$ProfileProxyChainsTableReferences),
+          RawProxyChain,
+          PrefetchHooks Function({bool profileId})
+        > {
+  $$ProfileProxyChainsTableTableManager(
+    _$Database db,
+    $ProfileProxyChainsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProfileProxyChainsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProfileProxyChainsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ProfileProxyChainsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> profileId = const Value.absent(),
+                Value<String> targetGroup = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<List<ChainHop>> hops = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<bool> pinGroupAsSelect = const Value.absent(),
+                Value<String?> previousSelection = const Value.absent(),
+                Value<String?> order = const Value.absent(),
+              }) => ProfileProxyChainsCompanion(
+                id: id,
+                profileId: profileId,
+                targetGroup: targetGroup,
+                name: name,
+                hops: hops,
+                enabled: enabled,
+                pinGroupAsSelect: pinGroupAsSelect,
+                previousSelection: previousSelection,
+                order: order,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int profileId,
+                required String targetGroup,
+                required String name,
+                Value<List<ChainHop>> hops = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<bool> pinGroupAsSelect = const Value.absent(),
+                Value<String?> previousSelection = const Value.absent(),
+                Value<String?> order = const Value.absent(),
+              }) => ProfileProxyChainsCompanion.insert(
+                id: id,
+                profileId: profileId,
+                targetGroup: targetGroup,
+                name: name,
+                hops: hops,
+                enabled: enabled,
+                pinGroupAsSelect: pinGroupAsSelect,
+                previousSelection: previousSelection,
+                order: order,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ProfileProxyChainsTable, RawProxyChain>(table),
+                  $$ProfileProxyChainsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({profileId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (profileId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.profileId,
+                                referencedTable:
+                                    $$ProfileProxyChainsTableReferences
+                                        ._profileIdTable(db),
+                                referencedColumn:
+                                    $$ProfileProxyChainsTableReferences
+                                        ._profileIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ProfileProxyChainsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$Database,
+      $ProfileProxyChainsTable,
+      RawProxyChain,
+      $$ProfileProxyChainsTableFilterComposer,
+      $$ProfileProxyChainsTableOrderingComposer,
+      $$ProfileProxyChainsTableAnnotationComposer,
+      $$ProfileProxyChainsTableCreateCompanionBuilder,
+      $$ProfileProxyChainsTableUpdateCompanionBuilder,
+      (RawProxyChain, $$ProfileProxyChainsTableReferences),
+      RawProxyChain,
+      PrefetchHooks Function({bool profileId})
     >;
 typedef $$IpQualitiesTableCreateCompanionBuilder =
     IpQualitiesCompanion Function({
@@ -9805,6 +11642,10 @@ class $DatabaseManager {
       $$CustomProxiesTableTableManager(_db, _db.customProxies);
   $$ProxyDialersTableTableManager get proxyDialers =>
       $$ProxyDialersTableTableManager(_db, _db.proxyDialers);
+  $$ProfileEnhancementsTableTableManager get profileEnhancements =>
+      $$ProfileEnhancementsTableTableManager(_db, _db.profileEnhancements);
+  $$ProfileProxyChainsTableTableManager get profileProxyChains =>
+      $$ProfileProxyChainsTableTableManager(_db, _db.profileProxyChains);
   $$IpQualitiesTableTableManager get ipQualities =>
       $$IpQualitiesTableTableManager(_db, _db.ipQualities);
   $$MitmModulesTableTableManager get mitmModules =>
@@ -9935,6 +11776,46 @@ class ProxyDialersDaoManager {
       $$CustomProxiesTableTableManager(_db.attachedDatabase, _db.customProxies);
   $$ProxyDialersTableTableManager get proxyDialers =>
       $$ProxyDialersTableTableManager(_db.attachedDatabase, _db.proxyDialers);
+}
+
+mixin _$ProfileEnhancementsDaoMixin on DatabaseAccessor<Database> {
+  $ProfilesTable get profiles => attachedDatabase.profiles;
+  $ProfileEnhancementsTable get profileEnhancements =>
+      attachedDatabase.profileEnhancements;
+  ProfileEnhancementsDaoManager get managers =>
+      ProfileEnhancementsDaoManager(this);
+}
+
+class ProfileEnhancementsDaoManager {
+  final _$ProfileEnhancementsDaoMixin _db;
+  ProfileEnhancementsDaoManager(this._db);
+  $$ProfilesTableTableManager get profiles =>
+      $$ProfilesTableTableManager(_db.attachedDatabase, _db.profiles);
+  $$ProfileEnhancementsTableTableManager get profileEnhancements =>
+      $$ProfileEnhancementsTableTableManager(
+        _db.attachedDatabase,
+        _db.profileEnhancements,
+      );
+}
+
+mixin _$ProfileProxyChainsDaoMixin on DatabaseAccessor<Database> {
+  $ProfilesTable get profiles => attachedDatabase.profiles;
+  $ProfileProxyChainsTable get profileProxyChains =>
+      attachedDatabase.profileProxyChains;
+  ProfileProxyChainsDaoManager get managers =>
+      ProfileProxyChainsDaoManager(this);
+}
+
+class ProfileProxyChainsDaoManager {
+  final _$ProfileProxyChainsDaoMixin _db;
+  ProfileProxyChainsDaoManager(this._db);
+  $$ProfilesTableTableManager get profiles =>
+      $$ProfilesTableTableManager(_db.attachedDatabase, _db.profiles);
+  $$ProfileProxyChainsTableTableManager get profileProxyChains =>
+      $$ProfileProxyChainsTableTableManager(
+        _db.attachedDatabase,
+        _db.profileProxyChains,
+      );
 }
 
 mixin _$IpQualitiesDaoMixin on DatabaseAccessor<Database> {

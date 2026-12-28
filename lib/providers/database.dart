@@ -953,7 +953,7 @@ class CustomProxies extends _$CustomProxies
                   changes[profileId] = change;
                 }
               }
-              await database.customProxies.put(nextProxy.toCompanion());
+              await database.putRenamedProxy(nextProxy, renamedFrom);
               return changes;
             }),
     );

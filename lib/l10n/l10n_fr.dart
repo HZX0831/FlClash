@@ -5476,4 +5476,143 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => 'Non généré';
+
+  @override
+  String get globalPrepend => 'Ajout global en tête';
+
+  @override
+  String get globalPrependDesc =>
+      'Ajouter automatiquement en tête de chaque abonnement';
+
+  @override
+  String get globalPrependPool => 'Pool global en tête';
+
+  @override
+  String get extraProxies => 'Proxies supplémentaires';
+
+  @override
+  String get prependProxies => 'Proxies en tête';
+
+  @override
+  String get appendProxies => 'Proxies en fin';
+
+  @override
+  String get subscriptionProxies => 'Proxies de l\'abonnement';
+
+  @override
+  String get subscriptionGroups => 'Groupes de l\'abonnement';
+
+  @override
+  String get prependGroups => 'Groupes en tête';
+
+  @override
+  String get appendGroups => 'Groupes en fin';
+
+  @override
+  String get autoAttachFirstSelect => 'Ajouter au premier groupe select';
+
+  @override
+  String get attachToGroups => 'Attacher aux groupes';
+
+  @override
+  String get quickResidentialForm => 'Formulaire rapide SOCKS5 / HTTP';
+
+  @override
+  String get importShareLinks => 'Importer liens / Base64';
+
+  @override
+  String get importYamlProxies => 'Importer proxies YAML';
+
+  @override
+  String get pickFromLocalProxies => 'Choisir parmi les proxies locaux';
+
+  @override
+  String get addToPrepend => 'En tête';
+
+  @override
+  String get addToAppend => 'En fin';
+
+  @override
+  String get restoreItem => 'Restaurer';
+
+  @override
+  String get deletedMark => 'Supprimé';
+
+  @override
+  String get editedMark => 'Modifié';
+
+  @override
+  String get replaceGroupMembers =>
+      'Remplacer tous les membres au lieu de fusionner';
+
+  @override
+  String get chainEntry => 'Entrée';
+
+  @override
+  String get chainRelay => 'Relais';
+
+  @override
+  String get chainExit => 'Sortie';
+
+  @override
+  String get chainTargetGroup => 'Groupe cible';
+
+  @override
+  String get chainAddHop => 'Ajouter un saut';
+
+  @override
+  String get chainPinAsSelect => 'Verrouiller en select tant qu\'actif';
+
+  @override
+  String get chainNeedTwoHops => 'Ajoutez au moins 2 sauts (entrée et sortie)';
+
+  @override
+  String chainCycleWarning(String path) {
+    return 'Cycle détecté : $path';
+  }
+
+  @override
+  String chainHopMissingWarning(String name) {
+    return 'Saut manquant : $name';
+  }
+
+  @override
+  String get chainCloseConnections => 'Fermer les connexions de la chaîne';
+
+  @override
+  String get chainConnectionsClosed => 'Connexions de la chaîne fermées';
+
+  @override
+  String get chainDisconnectAll => 'Tout déconnecter';
+
+  @override
+  String get chainClearUnused => 'Effacer les inactives';
+
+  @override
+  String get chainActiveSection => 'Actives';
+
+  @override
+  String get chainSavedSection => 'Enregistrées';
+
+  @override
+  String get chainEmptyTip => 'Aucune chaîne de proxy';
+
+  @override
+  String get chainEntryTip =>
+      'L\'entrée peut être un groupe ou un nœud ; les suivants doivent être des nœuds';
+
+  @override
+  String get customNodesFirst => 'Nœuds personnalisés';
+
+  @override
+  String get pinCustomToTop => 'Épingler les nœuds personnalisés en haut';
+
+  @override
+  String regexMatchesCount(int count) {
+    return '$count correspondances';
+  }
+
+  @override
+  String get scriptRunsAfterOverrides =>
+      'S\'exécute après les proxies, groupes et chaînes';
 }

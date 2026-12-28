@@ -33,6 +33,7 @@ class ScriptContent extends ConsumerWidget {
           items: [
             ListItem<int?>.options(
               title: Text(appLocalizations.extendScript),
+              subtitle: Text(appLocalizations.scriptRunsAfterOverrides),
               options: [null, ...labels.keys],
               sectionStarts: {...labels.keys.take(1)},
               value: labels.containsKey(scriptId) ? scriptId : null,

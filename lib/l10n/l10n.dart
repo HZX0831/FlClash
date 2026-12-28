@@ -83,7 +83,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -91,7 +92,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -9500,6 +9503,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not generated'**
   String get mitmTrustNotGenerated;
+
+  /// No description provided for @globalPrepend.
+  ///
+  /// In en, this message translates to:
+  /// **'Global prepend'**
+  String get globalPrepend;
+
+  /// No description provided for @globalPrependDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepend to every subscription profile automatically'**
+  String get globalPrependDesc;
+
+  /// No description provided for @globalPrependPool.
+  ///
+  /// In en, this message translates to:
+  /// **'Global prepend pool'**
+  String get globalPrependPool;
+
+  /// No description provided for @extraProxies.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra proxies'**
+  String get extraProxies;
+
+  /// No description provided for @prependProxies.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepend proxies'**
+  String get prependProxies;
+
+  /// No description provided for @appendProxies.
+  ///
+  /// In en, this message translates to:
+  /// **'Append proxies'**
+  String get appendProxies;
+
+  /// No description provided for @subscriptionProxies.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription proxies'**
+  String get subscriptionProxies;
+
+  /// No description provided for @subscriptionGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription groups'**
+  String get subscriptionGroups;
+
+  /// No description provided for @prependGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepend groups'**
+  String get prependGroups;
+
+  /// No description provided for @appendGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Append groups'**
+  String get appendGroups;
+
+  /// No description provided for @autoAttachFirstSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-add to first selector group'**
+  String get autoAttachFirstSelect;
+
+  /// No description provided for @attachToGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach to proxy groups'**
+  String get attachToGroups;
+
+  /// No description provided for @quickResidentialForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick SOCKS5 / HTTP form'**
+  String get quickResidentialForm;
+
+  /// No description provided for @importShareLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Import share links / Base64'**
+  String get importShareLinks;
+
+  /// No description provided for @importYamlProxies.
+  ///
+  /// In en, this message translates to:
+  /// **'Import YAML proxies'**
+  String get importYamlProxies;
+
+  /// No description provided for @pickFromLocalProxies.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from local proxies'**
+  String get pickFromLocalProxies;
+
+  /// No description provided for @addToPrepend.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepend'**
+  String get addToPrepend;
+
+  /// No description provided for @addToAppend.
+  ///
+  /// In en, this message translates to:
+  /// **'Append'**
+  String get addToAppend;
+
+  /// No description provided for @restoreItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreItem;
+
+  /// No description provided for @deletedMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get deletedMark;
+
+  /// No description provided for @editedMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get editedMark;
+
+  /// No description provided for @replaceGroupMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all members instead of merging'**
+  String get replaceGroupMembers;
+
+  /// No description provided for @chainEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry'**
+  String get chainEntry;
+
+  /// No description provided for @chainRelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Relay'**
+  String get chainRelay;
+
+  /// No description provided for @chainExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get chainExit;
+
+  /// No description provided for @chainTargetGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Target group'**
+  String get chainTargetGroup;
+
+  /// No description provided for @chainAddHop.
+  ///
+  /// In en, this message translates to:
+  /// **'Add hop'**
+  String get chainAddHop;
+
+  /// No description provided for @chainPinAsSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock group as select while active'**
+  String get chainPinAsSelect;
+
+  /// No description provided for @chainNeedTwoHops.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least 2 hops (entry and exit)'**
+  String get chainNeedTwoHops;
+
+  /// No description provided for @chainCycleWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle detected: {path}'**
+  String chainCycleWarning(String path);
+
+  /// No description provided for @chainHopMissingWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing hop: {name}'**
+  String chainHopMissingWarning(String name);
+
+  /// No description provided for @chainCloseConnections.
+  ///
+  /// In en, this message translates to:
+  /// **'Close chain connections'**
+  String get chainCloseConnections;
+
+  /// No description provided for @chainConnectionsClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed chain connections'**
+  String get chainConnectionsClosed;
+
+  /// No description provided for @chainDisconnectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect all'**
+  String get chainDisconnectAll;
+
+  /// No description provided for @chainClearUnused.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear saved'**
+  String get chainClearUnused;
+
+  /// No description provided for @chainActiveSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get chainActiveSection;
+
+  /// No description provided for @chainSavedSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get chainSavedSection;
+
+  /// No description provided for @chainEmptyTip.
+  ///
+  /// In en, this message translates to:
+  /// **'No proxy chains yet'**
+  String get chainEmptyTip;
+
+  /// No description provided for @chainEntryTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry can be a proxy group or a node; later hops must be nodes'**
+  String get chainEntryTip;
+
+  /// No description provided for @customNodesFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom nodes'**
+  String get customNodesFirst;
+
+  /// No description provided for @pinCustomToTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin custom nodes to top'**
+  String get pinCustomToTop;
+
+  /// No description provided for @regexMatchesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} matched'**
+  String regexMatchesCount(int count);
+
+  /// No description provided for @scriptRunsAfterOverrides.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs after extra proxies, proxy groups and chains'**
+  String get scriptRunsAfterOverrides;
 }
 
 class _AppLocalizationsDelegate

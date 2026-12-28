@@ -288,3 +288,105 @@ final servicePausedProvider = Provider<bool>(
       ref.watch(androidServiceViewProvider.select((s) => s.last?.paused)) ??
       ref.watch(suspendProvider),
 );
+
+class ResolvedChainHop {
+  const ResolvedChainHop({
+    required this.name,
+    required this.kind,
+    this.resolvedNode,
+    this.delay,
+  });
+
+  final String name;
+  final ChainHopKind kind;
+  final String? resolvedNode;
+  final int? delay;
+
+  String get displayLabel {
+    final delayTag = delay != null && delay! > 0 ? ' · ${delay}ms' : '';
+    if (kind == ChainHopKind.group &&
+        resolvedNode != null &&
+        resolvedNode!.isNotEmpty &&
+        resolvedNode != name) {
+      return '$name ($resolvedNode$delayTag)';
+    }
+    return delayTag.isEmpty
+        ? name
+        : '$name ($delayTag)'.replaceFirst(' ( · ', ' (');
+  }
+}
+
+class ResolvedChainInfo {
+  const ResolvedChainInfo({required this.chain, required this.hops});
+
+  final ProxyChain chain;
+  final List<ResolvedChainHop> hops;
+
+  String get displayPath =>
+      [for (final hop in hops) hop.displayLabel].join(' → ');
+}
+
+@riverpod
+List<ProxyChain> currentProfileChains(Ref ref) {
+  final profileId = ref.watch(currentProfileIdProvider);
+  if (profileId == null) {
+    return const [];
+  }
+  return ref.watch(proxyChainsProvider(profileId)).value ?? const [];
+}
+
+@riverpod
+int activeChainsCount(Ref ref) {
+  final chains = ref.watch(currentProfileChainsProvider);
+  return chains.where((c) => c.enabled && c.hops.length >= 2).length;
+}
+
+@riverpod
+ProxyChain? groupActiveChain(Ref ref, String groupName) {
+  final chains = ref.watch(currentProfileChainsProvider);
+  return chains.firstWhereOrNull(
+    (c) => c.enabled && c.hops.length >= 2 && c.targetGroup == groupName,
+  );
+}
+
+@riverpod
+ResolvedChainInfo? resolvedChainInfo(Ref ref, String proxyName) {
+  if (!isProxyChainName(proxyName)) {
+    return null;
+  }
+  final chains = ref.watch(currentProfileChainsProvider);
+  final match = chains.firstWhereOrNull(
+    (c) =>
+        c.enabled &&
+        c.hops.length >= 2 &&
+        (c.generatedName == proxyName ||
+            proxyName.startsWith('${c.generatedName} (')),
+  );
+  if (match == null) {
+    return null;
+  }
+  final resolved = <ResolvedChainHop>[];
+  for (final hop in match.hops) {
+    if (hop.kind == ChainHopKind.group) {
+      final state = ref.watch(realSelectedProxyStateProvider(hop.name));
+      final leaf = state.proxyName.isNotEmpty ? state.proxyName : null;
+      final hopDelay = leaf != null
+          ? ref.watch(delayProvider(proxyName: leaf, testUrl: state.testUrl))
+          : null;
+      resolved.add(
+        ResolvedChainHop(
+          name: hop.name,
+          kind: hop.kind,
+          resolvedNode: leaf,
+          delay: hopDelay,
+        ),
+      );
+    } else {
+      final hopDelay = ref.watch(delayProvider(proxyName: hop.name));
+      resolved.add(
+        ResolvedChainHop(name: hop.name, kind: hop.kind, delay: hopDelay),
+      );
+    }
+  }
+  return ResolvedChainInfo(chain: match, hops: resolved);
+}

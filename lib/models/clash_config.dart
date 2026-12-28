@@ -449,6 +449,8 @@ abstract class CustomProxy with _$CustomProxy {
     /// Options the form lists with no value yet, which [definition] cannot
     /// hold since the core reads every key in it.
     @Default({}) Set<ProxyField> emptyOptions,
+    @Default(false) bool globalPrepend,
+    @Default([]) List<String> defaultGroups,
   }) = _CustomProxy;
 
   factory CustomProxy.fromJson(Map<String, Object?> json) =>

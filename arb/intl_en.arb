@@ -1769,5 +1769,69 @@
   "certificate": "Certificate",
   "mitmNoCertificateTip": "Decrypting HTTPS needs a root certificate that FlClash generates on this device.",
   "generate": "Generate",
-  "mitmTrustNotGenerated": "Not generated"
+  "mitmTrustNotGenerated": "Not generated",
+  "globalPrepend": "Global prepend",
+  "globalPrependDesc": "Prepend to every subscription profile automatically",
+  "globalPrependPool": "Global prepend pool",
+  "extraProxies": "Extra proxies",
+  "prependProxies": "Prepend proxies",
+  "appendProxies": "Append proxies",
+  "subscriptionProxies": "Subscription proxies",
+  "subscriptionGroups": "Subscription groups",
+  "prependGroups": "Prepend groups",
+  "appendGroups": "Append groups",
+  "autoAttachFirstSelect": "Auto-add to first selector group",
+  "attachToGroups": "Attach to proxy groups",
+  "quickResidentialForm": "Quick SOCKS5 / HTTP form",
+  "importShareLinks": "Import share links / Base64",
+  "importYamlProxies": "Import YAML proxies",
+  "pickFromLocalProxies": "Pick from local proxies",
+  "addToPrepend": "Prepend",
+  "addToAppend": "Append",
+  "restoreItem": "Restore",
+  "deletedMark": "Deleted",
+  "editedMark": "Edited",
+  "replaceGroupMembers": "Replace all members instead of merging",
+  "chainEntry": "Entry",
+  "chainRelay": "Relay",
+  "chainExit": "Exit",
+  "chainTargetGroup": "Target group",
+  "chainAddHop": "Add hop",
+  "chainPinAsSelect": "Lock group as select while active",
+  "chainNeedTwoHops": "Add at least 2 hops (entry and exit)",
+  "chainCycleWarning": "Cycle detected: {path}",
+  "@chainCycleWarning": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "chainHopMissingWarning": "Missing hop: {name}",
+  "@chainHopMissingWarning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chainCloseConnections": "Close chain connections",
+  "chainConnectionsClosed": "Closed chain connections",
+  "chainDisconnectAll": "Disconnect all",
+  "chainClearUnused": "Clear saved",
+  "chainActiveSection": "Active",
+  "chainSavedSection": "Saved",
+  "chainEmptyTip": "No proxy chains yet",
+  "chainEntryTip": "Entry can be a proxy group or a node; later hops must be nodes",
+  "customNodesFirst": "Custom nodes",
+  "pinCustomToTop": "Pin custom nodes to top",
+  "regexMatchesCount": "{count} matched",
+  "@regexMatchesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scriptRunsAfterOverrides": "Runs after extra proxies, proxy groups and chains"
 }

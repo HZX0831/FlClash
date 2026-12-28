@@ -22,6 +22,7 @@ import 'config.dart';
 import 'core.dart';
 import 'database.dart';
 import 'mitm.dart';
+import 'profile_enhancement.dart';
 import 'tailnet.dart';
 
 part 'generated/state.g.dart';

@@ -652,6 +652,24 @@ class _EditCustomProxyViewState extends ConsumerState<EditCustomProxyView> {
     }
   }
 
+  void _toggleGlobalPrepend(bool value) {
+    ref
+        .read(customProxyProvider.notifier)
+        .update((state) => state.copyWith(globalPrepend: value));
+  }
+
+  Widget _buildGlobalPrependSection(CustomProxy proxy) {
+    return generateSection(
+      items: [
+        ProxySwitchFieldRow(
+          title: context.appLocalizations.globalPrepend,
+          value: proxy.globalPrepend,
+          onChanged: _toggleGlobalPrepend,
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final appLocalizations = context.appLocalizations;
@@ -740,6 +758,7 @@ class _EditCustomProxyViewState extends ConsumerState<EditCustomProxyView> {
                     ],
                   ),
                   _buildOptions(proxy),
+                  _buildGlobalPrependSection(proxy),
                   generateSection(
                     title: appLocalizations.action,
                     items: [
